@@ -12,12 +12,14 @@ typedef struct TermNode {
     char *word;
     Posting *postings;
     struct TermNode *next;
+
 } TermNode;
 
 typedef struct {
     TermNode *terms;
     int term_count;
     int posting_count;
+    
 } InvertedIndex;
 
 void indexInit(InvertedIndex *index);
