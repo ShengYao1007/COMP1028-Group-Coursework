@@ -1,24 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
-typedef struct Posting {
-    int doc_id;
-    int frequency;
-    struct Posting *next;
-} Posting;
-
-typedef struct TermNode {
-    char *word;
-    Posting *postings;
-    struct TermNode *next;
-} TermNode;
-
-typedef struct {
-    TermNode *terms;
-    int term_count;
-    int posting_count;
-} InvertedIndex;
+#include "inverted_index.h"
 
 void index_init(InvertedIndex *index) {
     if (index == NULL) {

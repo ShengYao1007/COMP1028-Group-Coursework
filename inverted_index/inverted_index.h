@@ -22,7 +22,7 @@ typedef struct {
     
 } InvertedIndex;
 
-void indexInit(InvertedIndex *index);
+void index_init(InvertedIndex *index);
 
 int index_add(InvertedIndex *index, const char *word, int doc_id);
 
