@@ -1,26 +1,26 @@
 #ifndef INVERTED_INDEX_H
 #define INVERTED_INDEX_H
 
-typedef struct Posting{
+typedef struct Posting {
     int doc_id;
     int frequency;
     struct Posting *next;
 
-}Posting;
+} Posting;
 
-typedef struct TermNode{
+typedef struct TermNode {
     char *word;
     Posting *postings;
     struct TermNode *next;
 
-}TermNode;
+} TermNode;
 
-typedef struct{
+typedef struct {
     TermNode *terms;
     int term_count;
     int posting_count;
-
-}InvertedIndex;
+    
+} InvertedIndex;
 
 void index_init(InvertedIndex *index);
 
