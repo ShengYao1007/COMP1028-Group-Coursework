@@ -2,7 +2,7 @@
 #include <limits.h>
 #include "ranking.h"
 
-//Purpose: Calculate the relevance score for each matched document
+//purpose: Calculate the relevance score for each matched document
 int rank_documents(
     const QueryResults *query_results,
     SearchResult results[],
@@ -23,6 +23,7 @@ int rank_documents(
         return -1;
     }
 
+    if (query_results->count && !query_results->matches) return -1;
     result_count = (int)query_results->count;
 
     for (i = 0; i < query_results->count; i++) {
@@ -36,7 +37,9 @@ int rank_documents(
 
         //Calculate the total frequency of all query terms
         for (j = 0; j < query_results->term_count; j++) {
-            score += query_results->matches[i].term_frequencies[j];
+            int frequency = query_results->matches[i].term_frequencies[j];
+            if (frequency < 0 || score > LONG_MAX - frequency) return -1;
+            score += frequency;
         }
 
         //put result(document and score)
@@ -52,10 +55,12 @@ void sort_results(SearchResult results[], int result_count) {
     int i, j;
     SearchResult temp;
 
+    //use bubble sort to compare next results
+    if (!results || result_count < 2) return;
     for (i = 0; i < result_count - 1; i++) {
         for (j = 0; j < result_count - i - 1; j++) {
 
-            //bubble sort
+            //If scores are equal, use document ID to sort
             if (results[j].score < results[j + 1].score ||
                 (results[j].score == results[j + 1].score &&
                  results[j].doc_id > results[j + 1].doc_id)) {
