@@ -1,122 +1,95 @@
-
-#include <stdio.h>
+#include "tokenizer.h"
+#include "document.h"
+#include <ctype.h>
 #include <stdlib.h>
 #include <string.h>
-#include <ctype.h>
-#include "tokenizer.h"
+#include <limits.h>
+#include <stdint.h>
 
-#define MAX_WORD_LENGTH 256
+// split the text into individual words
+int tokenize_text(const char *text, TokenConsumer consume, void *context) {
+    if(!text || !consume)return 0;
+    char word[256];
+    size_t n=0;
+    for(;;++text){
+        unsigned char ch=(unsigned char)*text;
+        if(isalnum(ch)){
 
-typedef struct WordNode {
-    char word[MAX_WORD_LENGTH];
-    struct WordNode *next;
-} WordNode;
-
-int wordExists(WordNode *head, const char *word) {
-    WordNode *current = head;
-
-    while (current != NULL) {
-        if (strcmp(current->word, word) == 0) {
-            return 1;
+            // check the word length to avoid overflow
+            if(n == sizeof word - 1)return 0;
+             // change the letter to lowercase
+            word[n++]=(char)tolower(ch);
         }
-
-        current = current->next;
+        else if(n){word[n]=0;
+            if(!consume(word,context))return 0;n=0;}  // Send word to callback function
+        if(!ch)break;
     }
-
-    return 0;
+    return 1;
 }
 
-void addUniqueWord(WordNode **head, const char *word) {
-    WordNode *newNode;
+// store the words and count the total tokens number
+typedef struct {char **words;size_t count;long total;
+}
+ Words;  
 
-    if (wordExists(*head, word)) {
-        return;
-    }
+// collect words and avoid save words multiple
+static int collect(const char *word,void *context){
+    Words *w=context;if(w->total==LONG_MAX)return 0;++w->total;
+    for(size_t i=0;i<w->count;i++)if(!strcmp(word,w->words[i]))return 1;
+    if(w->count>=SIZE_MAX/sizeof(char*)-1)return 0;
 
-    newNode = malloc(sizeof(WordNode));
+    // sand memory for a each word
+    char *copy=malloc(strlen(word)+1);
+    if(!copy)return 0;
+    strcpy(copy,word);
 
-    if (newNode == NULL) {
-        printf("Memory allocation failed.\n");
-        return;
-    }
-
-    strcpy(newNode->word, word);
-
-    newNode->next = *head;
-    *head = newNode;
+    char **grown=realloc(w->words,(w->count+1)*sizeof *grown);
+    if(!grown){
+        free(copy);
+        return 0;}
+        w->words=grown;
+        w->words[w->count++]=copy;
+        return 1;
 }
 
-void freeWords(WordNode *head) {
-    WordNode *current = head;
-    WordNode *temp;
-
-    while (current != NULL) {
-        temp = current;
-        current = current->next;
-        free(temp);
-    }
+// Free the memory 
+void query_terms_free(char **terms,size_t count){
+    for(size_t i=0;i<count;i++)free(terms[i]);
+    free(terms);
 }
 
-int analyzeFile(const char *filename, TokenStats *stats, InvertedIndex *index,int doc_id) {
-    FILE *file;
-    WordNode *wordList = NULL;
+//Split the search query into separate terms
+int tokenize_query(const char *text,char ***terms,size_t *count){
+    if(!terms||!count)return 0;
+    *terms=NULL;
+    *count=0;
+    Words w={0};
 
-    char word[MAX_WORD_LENGTH];
-    int ch;
-    int length = 0;
-
-    stats->totalTerms = 0;
-    stats->uniqueTerms = 0;
-
-    file = fopen(filename, "r");
-
-    if (file == NULL) {
-        printf("Cannot open: %s\n", filename);
+    //use tokenize_text to solve the query
+    if(!tokenize_text(text,collect,&w)){
+        query_terms_free(w.words,w.count);
         return 0;
     }
-
-    while ((ch = fgetc(file)) != EOF) {
-        if (isalnum((unsigned char)ch)) {
-            if (length < MAX_WORD_LENGTH - 1) {
-                word[length] = (char)tolower((unsigned char)ch);
-                length++;
-            }
-        } else {
-            if (length > 0) {
-                word[length] = '\0';
-
-                stats->totalTerms++;
-                addUniqueWord(&wordList, word);
-               if (!index_add(index, word, doc_id)) {
-               printf("Failed to index word: %s\n", word);
-               }
-            
-                length = 0;
-            }
-        }
-    }
-
-    if (length > 0) {
-        word[length] = '\0';
-        stats->totalTerms++;
-        addUniqueWord(&wordList, word);
-        if (!index_add(index, word, doc_id)) {
-        printf("Failed to index word: %s\n", word);
-        }
-    }
-
-    fclose(file);
-
-    {
-        WordNode *current = wordList;
-
-        while (current != NULL) {
-            stats->uniqueTerms++;
-            current = current->next;
-        }
-    }
-
-    freeWords(wordList);
-
+    *terms=w.words;
+    *count=w.count;
     return 1;
+}
+
+
+int analyzeFile(const char *filename,TokenStats *stats){
+    if(!stats)return 0;
+    *stats=(TokenStats){0};
+    Document d={0};
+    Words w={0};
+    if(document_load(&d,filename,0))return 0;
+
+    // tokenize the document text
+    int ok=tokenize_text(d.text,collect,&w);
+    document_free(&d);
+    if(ok && w.count<=(size_t)LONG_MAX){
+        stats->totalTerms=w.total;
+        stats->uniqueTerms=(long)w.count;
+    }else ok=0;
+    query_terms_free(w.words,w.count);
+    return ok;
 }
