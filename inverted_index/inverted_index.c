@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "inverted_index.h"
+#include <limits.h>
 
 void index_init(InvertedIndex *index) {
     if (index == NULL) {
@@ -41,6 +42,9 @@ int index_add(InvertedIndex *index, const char *word, int doc_id) {
 
         while (posting != NULL) {
             if (posting->doc_id == doc_id) {
+                if (posting->frequency == INT_MAX) {
+                    return 0;
+                }
                 posting->frequency++;
                 return 1;
             }
@@ -48,6 +52,10 @@ int index_add(InvertedIndex *index, const char *word, int doc_id) {
         }
     }
 
+    if (index->posting_count == INT_MAX ||
+        (term == NULL && index->term_count == INT_MAX)) {
+        return 0;
+    }
     posting = malloc(sizeof(Posting));//申请内存
     if (posting == NULL) {
         return 0;
