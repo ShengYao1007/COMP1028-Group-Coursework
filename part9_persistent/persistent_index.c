@@ -30,11 +30,12 @@ static int write_snapshot(FILE *out, const InvertedIndex *index,
     for (const TermNode *term = index->terms; term; term = term->next) {
         if (fprintf(out, "%s\n", term->word) < 0) return 0;
         for (const Posting *p = term->postings; p; p = p->next) {
-            if (fprintf(out, "%d %d\n", p->doc_id, p->frequency) < 0) return 0;
+            if (p->frequency <= 0 || p->frequency > remaining_tokens) return 0;
+            remaining_tokens -= p->frequency;
         }
         if (fputs(".\n", out) == EOF) return 0;
     }
-    return 1;
+    return remaining_tokens == 0;
 }
 
 int save_index(const char *path, const InvertedIndex *index, const IndexCollection *c) {
@@ -168,7 +169,9 @@ static int read_snapshot(FILE *in, InvertedIndex *index, IndexCollection *c) {
         }
         if (!term->postings) return 0;
     }
-    return index->posting_count == counts[4] && fgetc(in) == EOF && !ferror(in);
+    return remaining_tokens == 0 &&
+        index->posting_count == counts[4] &&
+        fgetc(in) == EOF && !ferror(in);
 }
 
 int load_index(const char *path, InvertedIndex *index, IndexCollection *c) {
