@@ -1,608 +1,337 @@
 
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
-#include <ctype.h>
-#include <limits.h>  //integer
-
-#include "tokenizer.h"
+#include "collection.h"
 #include "query.h"
 #include "ranking.h"
+#include "report.h"
+#include "tokenizer.h"
+#include "persistent_index.h"
+#include <ctype.h>
+#include <errno.h>
+#include <limits.h>
+#include <stdlib.h>
+#include <string.h>
+typedef struct {
+    DocumentCollection docs;
+    InvertedIndex index;
+    IndexCollection meta;
+    DocumentStats stats[MAX_FILES];
+    int ready;
+} App;
 
-#define MAX_FILES 200
-#define MAX_PATH_LENGTH 512
-#define MAX_INPUT_LENGTH 512
-#define MAX_QUERY_TERMS 20
-#define MAX_WORD_LENGTH 64
-
-char filenames[MAX_FILES][MAX_PATH_LENGTH];
-
-char indexedFiles[MAX_FILES][MAX_PATH_LENGTH];  //prevent the file can not open
-
-//Collection information
-int fileCount = 0;
-int documentCount = 0;
-long collectionTotal = 0;
-
-InvertedIndex invertedIndex;
-int indexBuilt = 0;
-
-//Latest search results 
-SearchResult lastResults[MAX_FILES];
-int lastResultCount = 0;
-char lastQuery[MAX_INPUT_LENGTH] = "";
-
-void remove_newline(char *text) {
-    text[strcspn(text, "\r\n")] = '\0';
-}
-
-
-//Prevent invalid menu choices or malformed input from causing crashes
-int read_integer(int min, int max, int *value) {
-    char input[MAX_INPUT_LENGTH];
-    char *end;
-    long number;
-
-    if (fgets(input, sizeof(input), stdin) == NULL) {
-        return -1;
+static void clear(App *a){collection_free(&a->docs);index_free(&a->index);memset(a,0,sizeof *a);}
+//Consume an entire input line; never leave an oversized suffix for a menu choice. */
+static int line_read(FILE *f,char *s,size_t cap){
+    if(!fgets(s,(int)cap,f))return 0;
+    if(!strchr(s,'\n')&&!feof(f)){
+        int c;
+        while((c=fgetc(f))!='\n'&&c!=EOF){}return -1;
     }
-
-    //reject too long input line
-    if (strchr(input, '\n') == NULL &&
-        strchr(input, '\r') == NULL &&
-        !feof(stdin)) {
-
-        int ch;
-
-        while ((ch = getchar()) != '\n' && ch != EOF) {
-    
-        }
-
-        return 0;
-    }
-
-    number = strtol(input, &end, 10);  //switch string to integer
-
-    if (end == input) {
-        return 0;
-    }
-
-    while (isspace((unsigned char)*end)) {
-        end++;
-    }
-
-    if (*end != '\0') {
-        return 0;
-    }
-
-    if (number < min || number > max) {
-        return 0;
-    }
-
-    *value = (int)number;
-
+    s[strcspn(s,"\r\n")]=0;
     return 1;
 }
 
-
-//Load file (filelist.txt)
-void load_collection(void) {
-    FILE *listFile;
-    char filename[MAX_PATH_LENGTH];
-
-    listFile = fopen("../filelist.txt", "r");
-
-    if (listFile == NULL) {
-        printf("\nError: Cannot open ../filelist.txt\n");
-        return;
-    }
-
-    //release previous index and data
-    index_free(&invertedIndex);
-
-    fileCount = 0;
-    documentCount = 0;
-    collectionTotal = 0;
-    indexBuilt = 0;
-    lastResultCount = 0;
-    lastQuery[0] = '\0';
-
-    while (fileCount < MAX_FILES &&
-           fgets(filename, sizeof(filename), listFile) != NULL) {
-
-        remove_newline(filename);
-
-        if (filename[0] == '\0') {
-            continue;
-        }
-
-        strcpy(filenames[fileCount], filename);
-        fileCount++;
-    }
-
-    fclose(listFile);
-
-    printf("\n===== LOAD COLLECTION =====\n");
-    printf("Collection loaded successfully.\n");
-    printf("Files listed: %d\n", fileCount);
-
-    if (fileCount == MAX_FILES) {
-        printf("Warning: Maximum file limit reached.\n");
-    }
+static int ask(const char *prompt,char *s,size_t cap){
+    printf("%s",prompt);
+    fflush(stdout);
+    return line_read(stdin,s,cap);
 }
-
-
-//connect with task 2
-void build_index(void) {
-    int i;
-    TokenStats stats;
-
-    if (fileCount == 0) {
-        printf("\nPlease load the collection first.\n");
-        return;
-    }
-
-    index_free(&invertedIndex);
-
-    documentCount = 0;
-    collectionTotal = 0;
-    indexBuilt = 0;
-    lastResultCount = 0;
-    lastQuery[0] = '\0';
-
-    printf("\n===== BUILD INDEX =====\n");
-
-    for (i = 0; i < fileCount; i++) {
-
-        if (analyzeFile(
-                filenames[i],
-                &stats,
-                &invertedIndex,
-                documentCount)) {  //use analyzeFile()
-
-            strcpy(indexedFiles[documentCount], filenames[i]);
-
-            documentCount++;
-            collectionTotal += stats.totalTerms;
-
-            printf("Processed: %s\n", filenames[i]);
-
-        } else {
-            printf("Failed to process: %s\n", filenames[i]);
-        }
-    }
-
-    indexBuilt = 1;
-
-    printf("\nIndex building completed.\n");
-    printf("Successfully processed documents: %d\n",
-           documentCount);
+static int number(const char *s,long lo,long hi,long *n){
+    char *end;
+    errno=0;
+    long v=strtol(s,&end,10);
+    if(end==s||errno)
+    return 0;
+    while(isspace((unsigned char)*end))end++;
+    if(*end||v<lo||v>hi)
+    return 0;
+    *n=v;
+    return 1;
 }
-
-void show_statistics(void) {
-
-    if (!indexBuilt) {
-        printf("\nPlease build the index first.\n");
-        return;
-    }
-
-    printf("\n===== COLLECTION STATISTICS =====\n");
-
-    printf("Files listed: %d\n", fileCount);
-
-    printf("Successfully processed documents: %d\n",
-           documentCount);  //show file number
-
-    printf("Total Terms: %ld\n", collectionTotal);  //show total word number
-
-    printf("Unique Indexed Terms: %d\n",
-           invertedIndex.term_count);  //show not the same word number
-
-    printf("Total Postings: %d\n",
-           invertedIndex.posting_count);  //show total posting number
+static int resolve(const char *manifest,const char *entry,char *out){
+    const char *slash=strrchr(manifest,'/'),*back=strrchr(manifest,'\\');
+    if(back&&(!slash||back>slash))slash=back;
+    int absolute=entry[0]=='/'||entry[0]=='\\'||(isalpha((unsigned char)entry[0])&&entry[1]==':');
+    size_t prefix=absolute?0:(slash?(size_t)(slash-manifest)+1:0);
+    if(prefix+strlen(entry)>=MAX_PATH_LENGTH)return 0;
+    memcpy(out,manifest,prefix);strcpy(out+prefix,entry);
+    return 1;
 }
-
-//ueser input keyword
-int prepare_query(
-    const char *input,
-    char storage[][MAX_WORD_LENGTH],
-    const char *terms[]
-) {
-    char word[MAX_WORD_LENGTH];
-
-    int length = 0;
-    int tooLong = 0;
-    int count = 0;
-
-    int i;
-    int duplicate;
-
-    while (1) {
-
-        unsigned char ch = (unsigned char)*input;
-
-        if (isalnum(ch)) {  //Tokenization
-
-            if (length < MAX_WORD_LENGTH - 1) {
-                word[length++] = (char)tolower(ch);  //Normalization
-            } else {
-                tooLong = 1;
-            }
-
-        } else if (length > 0) {
-
-            word[length] = '\0';
-
-            if (!tooLong && count < MAX_QUERY_TERMS) {
-
-                duplicate = 0;
-
-                /* Check for duplicate query terms */
-                for (i = 0; i < count; i++) {
-
-                    if (strcmp(storage[i], word) == 0) {  //exist or not
-                        duplicate = 1;
-                        break;
-                    }
-                }
-
-                if (!duplicate) {
-                    strcpy(storage[count], word);
-
-                    terms[count] = storage[count];
-
-                    count++;
-                }
-            }
-
-            length = 0;
-            tooLong = 0;
+typedef struct {InvertedIndex *index;int id;} Sink;
+static int add_token(const char *word,void *ctx){Sink *s=ctx;return index_add(s->index,word,s->id);}
+/* Recover per-document stats from all postings; valid because no terms are filtered. */
+static int derive_stats(App *a){
+    memset(a->stats,0,sizeof a->stats);long total=0;
+    for(const TermNode *w=a->index.terms;w;w=w->next)
+        for(const Posting *p=w->postings;p;p=p->next){
+            if(p->doc_id<0||p->doc_id>=a->meta.documentCount||p->frequency<=0||total>LONG_MAX-p->frequency)
+            return 0;
+            a->stats[p->doc_id].total_terms+=(size_t)p->frequency;
+            a->stats[p->doc_id].unique_terms++;
+            total+=p->frequency;
         }
-
-        if (*input == '\0') {
+    a->meta.collectionTotal=total;
+    return 1;
+}
+static int build(App *a,const char *path){
+    App *fresh=calloc(1,sizeof *fresh);
+    if(!fresh)
+    return 0;
+    FILE *f=fopen(path,"r");
+    if(!f){
+        free(fresh);
+        return 0;
+    }
+    char entry[4096];
+    int rc,ok=1,first=1,skipped=0;
+    while((rc=line_read(f,entry,sizeof entry))!=0){
+        if(rc<0){
+            ok=0;
             break;
         }
-
-        input++;
-    }
-
-    return count;
-}
-
-
-//search documents and rank the results(task 4 and 5)
-void search_documents(void) {
-
-    char input[MAX_INPUT_LENGTH];
-
-    char queryStorage[MAX_QUERY_TERMS][MAX_WORD_LENGTH];
-
-    const char *queryTerms[MAX_QUERY_TERMS];
-
-    int queryCount;
-    int resultCount;
-    int i;
-
-    QueryResults queryResults = {0};
-
-    if (!indexBuilt) {
-        printf("\nPlease build the index first.\n");
-        return;
-    }
-
-    printf("\n===== SEARCH =====\n");
-
-    printf("Enter search keywords: ");
-
-    if (fgets(input, sizeof(input), stdin) == NULL) {
-        printf("Input error.\n");
-        return;
-    }
-
-
-    if (strchr(input, '\n') == NULL &&
-        !feof(stdin)) {
-
-        int ch;
-
-        while ((ch = getchar()) != '\n' && ch != EOF) {
-            
-        }
-
-        printf("Query is too long. Please try again.\n");
-        return;
-    }
-
-    remove_newline(input);
-
-    queryCount = prepare_query(
-        input,
-        queryStorage,
-        queryTerms
-    );
-
-    if (queryCount == 0) { 
-        printf("Invalid query. Please enter valid keywords.\n");
-        return;
-    }
-
-    if (queryCount == MAX_QUERY_TERMS) {
-        printf("Using a maximum of %d distinct query terms.\n",
-               MAX_QUERY_TERMS);
-    }
-
-    // task 4collect matching documents(ues task 4 function)
-    if (query_collect(
-            &invertedIndex,
-            queryTerms,
-            (size_t)queryCount,
-            &queryResults) != 0) {
-
-        printf("Query collection failed.\n");
-
-        query_results_free(&queryResults);
-
-        return;
-    }
-
-    //task5
-    resultCount = rank_documents(
-        &queryResults,
-        lastResults,
-        MAX_FILES
-    );
-
-    if (resultCount < 0) {
-
-        printf("Ranking failed.\n");
-
-        query_results_free(&queryResults);
-
-        return;
-    }
-
-    sort_results(lastResults, resultCount);
-
-    lastResultCount = resultCount;
-
-    strcpy(lastQuery, input);
-
-    printf("\n===== SEARCH RESULTS =====\n");
-
-    printf("Query: %s\n", input);
-
-    if (resultCount == 0) {
-
-        printf("No matching documents found.\n");
-
-    } else {
-
-        printf("Matching documents: %d\n\n",
-               resultCount);
-
-        for (i = 0; i < resultCount; i++) {
-
-            printf("Rank: %d\n", i + 1);
-
-            printf("Document ID: %d\n",
-                   lastResults[i].doc_id);
-
-            printf("Score: %ld\n",
-                   lastResults[i].score);
-
-            printf("File: %s\n\n",
-                   indexedFiles[lastResults[i].doc_id]);
-        }
-    }
-
-    //release memory
-    query_results_free(&queryResults);
-}
-
-void view_document(void) {  //let ueser look unique information
-
-    int docID;
-    int inputStatus;
-
-    FILE *document;
-
-    char line[MAX_INPUT_LENGTH];
-
-    if (!indexBuilt) {
-        printf("\nPlease build the index first.\n");
-        return;
-    }
-
-    if (documentCount == 0) {
-        printf("\nNo documents are available.\n");
-        return;
-    }
-
-    printf("\n===== VIEW DOCUMENT =====\n");
-
-    printf("Enter Document ID (0 - %d): ",
-           documentCount - 1);
-
-    inputStatus = read_integer(
-        0,
-        documentCount - 1,
-        &docID
-    );
-
-    if (inputStatus == -1) {
-        printf("Input ended.\n");
-        return;
-    }
-
-    if (inputStatus == 0) {
-        printf("Invalid Document ID.\n");
-        return;
-    }
-
-    document = fopen(indexedFiles[docID], "r");  //indexfile：document ID throuth this distirbute
-
-    if (document == NULL) {
-        printf("Cannot open document.\n");
-        return;
-    }
-
-    printf("\n===== DOCUMENT %d =====\n", docID);
-
-    printf("File: %s\n\n", indexedFiles[docID]);
-
-    while (fgets(line, sizeof(line), document) != NULL) {
-        printf("%s", line);
-    }
-
-    fclose(document);
-
-    printf("\n\n===== END OF DOCUMENT =====\n");
-}
-
-void save_results(void) {
-
-    FILE *report;
-
-    int i;
-
-    if (lastResultCount == 0) {
-        printf("\nNo search results available to save.\n");
-        return;
-    }
-
-    report = fopen("search_report.txt", "w");  //w: input mode
-
-    if (report == NULL) {
-        printf("\nCannot create search_report.txt\n");
-        return;
-    }
-
-    fprintf(report, "===== SEARCH REPORT =====\n");
-
-    fprintf(report, "Query: %s\n", lastQuery);
-
-    fprintf(report, "Matching documents: %d\n\n",
-            lastResultCount);
-
-    for (i = 0; i < lastResultCount; i++) {
-
-        fprintf(report, "Rank: %d\n", i + 1);
-
-        fprintf(report, "Document ID: %d\n",
-                lastResults[i].doc_id);
-
-        fprintf(report, "Score: %ld\n",
-                lastResults[i].score);
-
-        fprintf(report, "File: %s\n\n",
-                indexedFiles[lastResults[i].doc_id]);
-    }
-
-    fclose(report);
-
-    printf("\nSearch report saved successfully.\n");
-
-    printf("File: search_report.txt\n");
-}
-
-
-//main menu 
-void display_menu(void) {
-
-    printf("\n========================================\n");
-
-    printf("       INFORMATION RETRIEVAL SYSTEM\n");
-
-    printf("========================================\n");
-
-    printf("1. Load Collection\n");
-
-    printf("2. Build Index\n");
-
-    printf("3. Show Statistics\n");
-
-    printf("4. Search\n");
-
-    printf("5. View Document\n");
-
-    printf("6. Save Results / Report\n");
-
-    printf("0. Exit\n");
-
-    printf("========================================\n");
-
-    printf("Enter your choice: ");
-}
-
-
-
-int main(void) {
-
-    int choice;
-    int inputStatus;
-
-    index_init(&invertedIndex);
-
-    do {
-
-        display_menu();
-
-        inputStatus = read_integer(0, 6, &choice);
-
-        if (inputStatus == -1) {
-            printf("\nInput ended. Exiting the system...\n");
+        char *s=entry;
+        if(first&&strncmp(s,"\xEF\xBB\xBF",3)==0)s+=3;
+        first=0;
+        char *check=s;
+        while(isspace((unsigned char)*check))check++;
+        if(!*check)
+        continue;
+        if(fresh->meta.fileCount==MAX_FILES){
+            ok=0;
             break;
         }
-
-        if (inputStatus == 0) {
-            printf("\nInvalid input. Please enter a number between 0 and 6.\n");
+        char *dest=fresh->meta.filenames[fresh->meta.fileCount];
+        if(!resolve(path,s,dest)){
+            ok=0;
+            break;
+        }
+        fresh->meta.fileCount++;
+        if(collection_add(&fresh->docs,dest)){
+            skipped++;
             continue;
         }
+        int id=(int)fresh->docs.count-1;
+        Sink sink={&fresh->index,id};
+        if(!tokenize_text(fresh->docs.documents[id].text,add_token,&sink)){
+            ok=0;
+            break;
+        }
+        strcpy(fresh->meta.indexedFiles[id],dest);
+    }
 
-        switch (choice) {
+    if(ferror(f))ok=0;
+    fclose(f);
+    fresh->meta.documentCount=(int)fresh->docs.count;
+    if(ok)ok=derive_stats(fresh);
+    if(ok){
+        fresh->ready=1;
+        clear(a);
+        *a=*fresh;
+        printf("Loaded: %d; skipped: %d; tokens: %ld\n",a->meta.documentCount,skipped,a->meta.collectionTotal);
+    }
+    else clear(fresh);
+    free(fresh);
+    return ok;
+}
 
-            case 1:
-                load_collection();
+static int restore(App *a,const char *path){
+    App *fresh=calloc(1,sizeof *fresh);
+    if(!fresh)return 0;
+    int ok=load_index(path,&fresh->index,&fresh->meta);
+    long saved=fresh->meta.collectionTotal;
+    if(ok)ok=derive_stats(fresh)&&saved==fresh->meta.collectionTotal;
+    /* Metadata-only collection supports C's filename/statistics CSV API.
+       Original document text is deliberately not re-read for index recovery. */
+    if(ok){
+        fresh->docs.documents=calloc((size_t)fresh->meta.documentCount+1,sizeof(Document));
+        if(!fresh->docs.documents)
+        ok=0;
+        else 
+        for(int i=0;i<fresh->meta.documentCount;i++){
+            Document *d=&fresh->docs.documents[i];
+            d->doc_id=i;
+            d->filename=malloc(strlen(fresh->meta.indexedFiles[i])+1);
+            if(!d->filename){
+                ok=0;
                 break;
+            }
+            strcpy(d->filename,fresh->meta.indexedFiles[i]);
+            fresh->docs.count++;
+        }
+        fresh->docs.capacity=fresh->docs.count;
+    }
 
-            case 2:
-                build_index();
-                break;
+    if(ok){
+        fresh->ready=1;
+        clear(a);
+        *a=*fresh;
+        puts("Index restored; original documents were not read.");
+    }else 
+    clear(fresh);
+    free(fresh);
+    return ok;
+}
 
-            case 3:
-                show_statistics();
-                break;
+static CollectionStats summary(const App *a){
+    return(CollectionStats){
+        (size_t)a->meta.documentCount,(size_t)a->meta.collectionTotal,(size_t)a->index.term_count,(size_t)a->index.posting_count
+    };
+}
+static void statistics(const App *a){
+    printf("Listed=%d | documents=%d | tokens=%ld | unique=%d | postings=%d\n",a->meta.fileCount,a->meta.documentCount,a->meta.collectionTotal,a->index.term_count,a->index.posting_count);
+    for(int i=0;i<a->meta.documentCount;i++)
+    printf("Document %d | %s | total=%zu | unique=%zu\n",i,a->meta.indexedFiles[i],a->stats[i].total_terms,a->stats[i].unique_terms);
+}
 
-            case 4:
-                search_documents();
-                break;
+static void search(const App *a){
+    char input[4096];
+    char **terms=NULL;
+    size_t count=0;
+    QueryResults q={0};
+    int rc=ask("Query: ",input,sizeof input);if(rc!=1){
+        puts("Query missing or too long.");
+        return;
+    }
 
-            case 5:
-                view_document();
-                break;
+    if(!tokenize_query(input,&terms,&count)){
+        puts("Cannot tokenize query: allocation failure or a word exceeds 255 bytes.");
+        return;
+    }
 
-            case 6:
-                save_results();
-                break;
+    if(!count){
+        puts("Empty query: enter letters or numbers.");
+        goto done;
+    }
 
-            case 0:
-                printf("\nExiting the system...\n");
-                break;
+    long k;
+    for(;;){
+        rc=ask("Top K (1-200): ",input,sizeof input);
+        if(rc==0)
+        goto done;
+        if(rc==1&&number(input,1,MAX_FILES,&k))
+        break;
+        puts("Invalid K.");
+    }
 
-            default:
-                printf("\nInvalid menu choice.\n");
-                break;
+    if(query_collect(&a->index,(const char **)terms,count,&q)){
+        puts("Query failed.");
+        goto done;
+    }
+
+    SearchResult results[MAX_FILES];
+    int n=rank_documents(&q,results,MAX_FILES);
+    if(n<0){
+        puts("Ranking failed.");
+        goto done;
+    }
+    sort_results(results,n);
+    if(!n){
+        puts("No matching documents.");
+        goto done;
+    }
+    int shown=n<k?n:(int)k;
+    printf("Top %d of %d matches:\n",shown,n);
+    printf("Distinct query terms: %zu\n",count);
+    for(size_t j=0;j<count;j++) {
+        size_t matched_docs=0;
+        long long occurrences=0;
+        for(size_t row=0;row<q.count;row++) {
+            int frequency=q.matches[row].term_frequencies[j];
+            if(frequency>0){
+                matched_docs++;
+                occurrences+=frequency;
+            }
+        }
+        printf("Term %s | matching documents=%zu | total occurrences=%lld\n",terms[j],matched_docs,occurrences);
+    }
+
+    for(int i=0;i<shown;i++) {
+        int id=results[i].doc_id;
+        const QueryMatch *match=NULL;
+        for(size_t row=0;row<q.count;row++)
+        if(q.matches[row].doc_id==id){
+            match=&q.matches[row];
+            break;
+        }
+        if(!match)
+        continue;
+        printf("%d. Document %d | score=%ld | matched query terms=%zu | %s\n",i+1,id,results[i].score,match->matched_terms,a->meta.indexedFiles[id]);
+        for(size_t j=0;j<count;j++)
+        printf("   %s: %d\n",terms[j],match->term_frequencies[j]);
+        printf("   Document total terms=%zu | unique terms=%zu\n",a->stats[id].total_terms,a->stats[id].unique_terms);
+    }
+done:query_results_free(&q);query_terms_free(terms,count);
+}
+
+//main function of task 7
+int main(void){
+    App *a=calloc(1,sizeof *a);
+    if(!a)return 1;
+    char input[4096];
+    long choice;
+
+    // show the program title
+    puts("Document Search Engine");
+    for(;;){
+
+        //show the main meun
+        puts("\n1 Load collection + build index\n2 Search\n3 Statistics\n4 Export statistics CSV\n5 Save index\n6 Load saved index\n0 Exit");
+
+        //let user choice freely
+        int rc=ask("Choice: ",input,sizeof input);
+        if(!rc)break;
+
+        // check whether the menu choice is valid
+        if(rc<0||!number(input,0,6,&choice)){
+            puts("Invalid menu choice.");
+            continue;
+        }
+        if(!choice)
+        break;
+
+        // check collection and index is ready or not
+        if(choice!=1&&choice!=6&&!a->ready){
+           puts("Load a collection or saved index first.");
+            continue; 
         }
 
-    } while (choice != 0);
+        //build the index
+        if(choice==1){
+            if(ask("Manifest path (Enter = manifest.txt): ",input,sizeof input)!=1)
+            continue;
+            if(!*input)strcpy(input,"manifest.txt");
+            if(!build(a,input))
+            puts("Build failed; previous index kept. Check paths, 200-file limit, and words exceeding 255 bytes.");
 
-    //Release memory
-    index_free(&invertedIndex);
+            //call the search function
+        }else if(choice==2)search(a);
 
-    printf("Memory released successfully.\n");
+        //show the collection data
+        else if(choice==3)statistics(a);
 
-    printf("Goodbye!\n");
+        //snad to SCV file
+        else if(choice==4){
+            CollectionStats s=summary(a);
+            if(report_save_statistics("summary.csv",&s)||collection_export_statistics(&a->docs,a->stats,a->docs.count,"documents.csv"))
+            puts("Export failed.");
+            else 
+            puts("Saved summary.csv and documents.csv.");
 
+            //save
+        }else{
+            if(ask("Snapshot path (Enter = index.snapshot): ",input,sizeof input)!=1)
+            continue;
+            if(!*input)strcpy(input,"index.snapshot");
+
+            // save the index when choice is 5
+            if(choice==5)puts(save_index(input,&a->index,&a->meta)?"Index saved.":"Save failed.");
+
+            else if(!restore(a,input))
+            puts("Load failed; previous index kept.");
+        }
+    }
+    //free memory and save the program
+    clear(a);
+    free(a);
+    puts("Goodbye.");
     return 0;
 }
-
