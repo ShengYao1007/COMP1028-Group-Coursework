@@ -11,9 +11,9 @@ typedef struct {
 
 int rank_documents(
     const QueryResults *query_results, //no need multiple search inverted index
-    SearchResult results[],
-    int result_capacity  //max result
+    SearchResult **results
 );
+    
 
 void sort_results(SearchResult results[], int result_count);
 
