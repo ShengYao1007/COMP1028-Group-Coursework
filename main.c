@@ -1,4 +1,4 @@
-
+#include <stdio.h>
 #include "collection.h"
 #include "query.h"
 #include "ranking.h"
@@ -14,11 +14,17 @@ typedef struct {
     DocumentCollection docs;
     InvertedIndex index;
     IndexCollection meta;
-    DocumentStats stats[MAX_FILES];
+    DocumentStats *stats;  //dynamic allocation malloc() and realloc() 
     int ready;
 } App;
 
-static void clear(App *a){collection_free(&a->docs);index_free(&a->index);memset(a,0,sizeof *a);}
+static void clear(App *a){
+    collection_free(&a->docs);
+    index_free(&a->index);
+    free(a->stats);  //free attay
+    memset(a,0,sizeof *a);
+}
+
 //Consume an entire input line; never leave an oversized suffix for a menu choice. */
 static int line_read(FILE *f,char *s,size_t cap){
     if(!fgets(s,(int)cap,f))return 0;
@@ -58,20 +64,48 @@ static int resolve(const char *manifest,const char *entry,char *out){
 }
 typedef struct {InvertedIndex *index;int id;} Sink;
 static int add_token(const char *word,void *ctx){Sink *s=ctx;return index_add(s->index,word,s->id);}
-/* Recover per-document stats from all postings; valid because no terms are filtered. */
+
 static int derive_stats(App *a){
-    memset(a->stats,0,sizeof a->stats);long total=0;
-    for(const TermNode *w=a->index.terms;w;w=w->next)
-        for(const Posting *p=w->postings;p;p=p->next){
-            if(p->doc_id<0||p->doc_id>=a->meta.documentCount||p->frequency<=0||total>LONG_MAX-p->frequency)
+  long total = 0;
+  //check the document count
+  if(a->meta.documentCount < 0){
+    return 0;
+  }
+  //free old statistics
+  free(a->stats);
+     a->stats = NULL;
+
+     //create new statistics array
+      if (a->meta.documentCount > 0){
+         a->stats = calloc(
+            a->meta.documentCount,
+            sizeof(DocumentStats)
+        );
+          if (a->stats == NULL) {
             return 0;
-            a->stats[p->doc_id].total_terms+=(size_t)p->frequency;
+      }
+}
+
+//count each documetn trem
+ for (const TermNode *w = a->index.terms; w; w = w->next){
+    for (const Posting *p = w->postings; p; p = p->next){
+         if (p->doc_id < 0 ||
+                p->doc_id >= a->meta.documentCount ||
+                p->frequency <= 0 ||
+                total > LONG_MAX - p->frequency){
+                    return 0;
+                }
+             a->stats[p->doc_id].total_terms += (size_t)p->frequency;
             a->stats[p->doc_id].unique_terms++;
-            total+=p->frequency;
-        }
-    a->meta.collectionTotal=total;
+
+            total += p->frequency;   
+    }
+ }
+  a->meta.collectionTotal = total;
+
     return 1;
 }
+
 static int build(App *a,const char *path){
     App *fresh=calloc(1,sizeof *fresh);
     if(!fresh)
@@ -121,7 +155,9 @@ static int build(App *a,const char *path){
     if(ferror(f))ok=0;
     fclose(f);
     fresh->meta.documentCount=(int)fresh->docs.count;
-    if(ok)ok=derive_stats(fresh);
+    if(ok){
+        ok=derive_stats(fresh);
+    }
     if(ok){
         fresh->ready=1;
         clear(a);
@@ -138,9 +174,13 @@ static int restore(App *a,const char *path){
     if(!fresh)return 0;
     int ok=load_index(path,&fresh->index,&fresh->meta);
     long saved=fresh->meta.collectionTotal;
-    if(ok)ok=derive_stats(fresh)&&saved==fresh->meta.collectionTotal;
-    /* Metadata-only collection supports C's filename/statistics CSV API.
-       Original document text is deliberately not re-read for index recovery. */
+    if(ok){
+        ok=derive_stats(fresh);
+
+        if(ok && saved != fresh->meta.collectionTotal){
+            ok = 0;
+        }
+    }
     if(ok){
         fresh->docs.documents=calloc((size_t)fresh->meta.documentCount+1,sizeof(Document));
         if(!fresh->docs.documents)
@@ -177,9 +217,24 @@ static CollectionStats summary(const App *a){
     };
 }
 static void statistics(const App *a){
-    printf("Listed=%d | documents=%d | tokens=%ld | unique=%d | postings=%d\n",a->meta.fileCount,a->meta.documentCount,a->meta.collectionTotal,a->index.term_count,a->index.posting_count);
-    for(int i=0;i<a->meta.documentCount;i++)
-    printf("Document %d | %s | total=%zu | unique=%zu\n",i,a->meta.indexedFiles[i],a->stats[i].total_terms,a->stats[i].unique_terms);
+    printf("Listed=%d | documents=%d | tokens=%ld | unique=%d | postings=%d\n",
+        a->meta.fileCount,
+        a->meta.documentCount,
+        a->meta.collectionTotal,
+        a->index.term_count,
+        a->index.posting_count);
+        if (a->meta.documentCount > 0 && a->stats == NULL) {
+        puts("Statistics are not available.");
+        return;
+    }
+    //show every document statistics
+    for(int i=0;i<a->meta.documentCount;i++){
+    printf("Document %d | %s | total=%zu | unique=%zu\n",
+        i,
+        a->meta.indexedFiles[i],
+        a->stats[i].total_terms,
+        a->stats[i].unique_terms);
+    }
 }
 
 static void search(const App *a){
@@ -187,6 +242,7 @@ static void search(const App *a){
     char **terms=NULL;
     size_t count=0;
     QueryResults q={0};
+    SearchResult *results = NULL;
     int rc=ask("Query: ",input,sizeof input);if(rc!=1){
         puts("Query missing or too long.");
         return;
@@ -204,10 +260,10 @@ static void search(const App *a){
 
     long k;
     for(;;){
-        rc=ask("Top K (1-200): ",input,sizeof input);
+        rc=ask("TOP K: ",input,sizeof input);
         if(rc==0)
         goto done;
-        if(rc==1&&number(input,1,MAX_FILES,&k))
+        if(rc==1&&number(input,1,INT_MAX,&k))
         break;
         puts("Invalid K.");
     }
@@ -216,10 +272,9 @@ static void search(const App *a){
         puts("Query failed.");
         goto done;
     }
-
-    SearchResult results[MAX_FILES];
-    int n=rank_documents(&q,results,MAX_FILES);
+    int n=rank_documents(&q,&results);
     if(n<0){
+
         puts("Ranking failed.");
         goto done;
     }
@@ -259,7 +314,10 @@ static void search(const App *a){
         printf("   %s: %d\n",terms[j],match->term_frequencies[j]);
         printf("   Document total terms=%zu | unique terms=%zu\n",a->stats[id].total_terms,a->stats[id].unique_terms);
     }
-done:query_results_free(&q);query_terms_free(terms,count);
+        done:
+        free(results);
+        query_results_free(&q);
+        query_terms_free(terms,count);
 }
 
 //main function of task 7
