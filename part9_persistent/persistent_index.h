@@ -3,7 +3,7 @@
 
 #include "inverted_index.h"
 
-#define MAX_FILES 200// max 200 paths
+#define MAX_FILES 1000
 #define MAX_PATH_LENGTH 512// bytes
 
 typedef struct {
