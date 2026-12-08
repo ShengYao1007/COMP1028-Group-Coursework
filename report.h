@@ -1,8 +1,9 @@
-#ifndef REPORT_H
-#define REPORT_H
+#ifndef Report_h
+#define Report_h
 
 #include <stddef.h>
-#include <stdio.h>
+#include "collection.h"
+#include "inverted_index.h"
 
 typedef struct {
     size_t document_count;
@@ -11,12 +12,17 @@ typedef struct {
     size_t posting_count;
 } CollectionStats;
 
-/* Write CSV to an open stream. Return 0 on success, 1 on failure.
-   The caller owns the stream and handles flushing or closing it. */
-int report_write_statistics(FILE *output, const CollectionStats *stats);
+// document_stats has document_count entries, indexed by document ID.
+// Use both outputs only on success (return value 0).
+int report_calculate_statistics(const InvertedIndex *index,
+                                size_t document_count,
+                                DocumentStats document_stats[],
+                                CollectionStats *stats);
 
-/* Overwrite the output file. Return 0 on success, 1 on failure.
-   A write failure may leave an incomplete file. */
+void report_print_statistics(const DocumentCollection *collection,
+                             const DocumentStats document_stats[],
+                             const CollectionStats *stats);
+
 int report_save_statistics(const char *path, const CollectionStats *stats);
 
 #endif
