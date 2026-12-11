@@ -1,0 +1,26 @@
+case,result,expected_output,actual_status
+"Before loading, unsupported menu input, then valid search",PASS,Load a collection or saved index first. / Invalid menu choice. / Top 1 of 1 matches,Exit 0
+"Mixed manifest with missing, non-text, empty and duplicate entries",PASS,Loaded: 3; skipped: 3; tokens: 5 / Not a plain-text document / Document 1 | empty.txt | / Top 1 of 1 matches,Exit 0
+Missing manifest preserves active index,PASS,Build failed; previous index kept. / Top 1 of 1 matches,Exit 0
+Overlong path preserves active index,PASS,Build failed; previous index kept. / Top 1 of 1 matches,Exit 0
+Empty manifest and all-missing collection are safe,PASS,Loaded: 0; skipped: 0; tokens: 0 / Loaded: 0; skipped: 1; tokens: 0 / No matching documents. / Top 1 of 1 matches,Exit 0
+UTF-8 BOM and CRLF match LF manifest,PASS,Loaded: 2; skipped: 0; tokens: 5 / Top 1 of 1 matches,Exit 0
+"Whitespace, punctuation, case, duplicate terms",PASS,Top 2 of 2 matches / Distinct query terms: 2 / Document 0 | score=3 / Document 1 | score=1,Exit 0
+"Blank, spaces and punctuation-only queries",PASS,Empty query: / Top 1 of 1 matches,Exit 0
+Absent-only and mixed absent/present query,PASS,No matching documents. / Top 1 of 1 matches / Term nonexistentzz | matching documents=0 | total occurrences=0 / score=2,Exit 0
+Bad K and K above match count,PASS,Invalid K. / Top 1 of 1 matches,Exit 0
+Overlong menu/query lines and recovery,PASS,Invalid menu choice. / Query missing or too long. / Top 1 of 1 matches,Exit 0
+Query token length 255 and 256 bytes,PASS,No matching documents. / Cannot tokenize query. / Top 1 of 1 matches,Exit 0
+Document token length 255 and 256 bytes,PASS,Loaded: 1; skipped: 0; tokens: 1 / Build failed; previous index kept. / Top 1 of 1 matches,Exit 0
+Exactly 1000 entries then rejected 1001 entries,PASS,Loaded: 1000; skipped: 0; tokens: 1 / Build failed; previous index kept. / 1000-file limit / Document 999 | score=1,Exit 0
+CSV destination is a directory,PASS,Export failed. / Top 1 of 1 matches,Exit 0
+Cannot save to missing directory,PASS,Save failed. / Top 1 of 1 matches,Exit 0
+"Overwrite a snapshot with a different collection, then restore",PASS,Index saved. / Index restored; original documents were not read. / Document 0 | score=3 | matched query terms=1 | changed.txt / No matching documents.,Exit 0
+Fresh process restores the replacement snapshot,PASS,Index restored; original documents were not read. / Top 1 of 1 matches / Document 0 | score=3 | matched query terms=1 | changed.txt / No matching documents.,Exit 0
+Reject snapshot missing,PASS,Load failed; previous index kept. / Top 1 of 1 matches,Exit 0
+Reject snapshot bad-signature,PASS,Load failed; previous index kept. / Top 1 of 1 matches,Exit 0
+Reject snapshot truncated,PASS,Load failed; previous index kept. / Top 1 of 1 matches,Exit 0
+Reject snapshot bad-token-count,PASS,Load failed; previous index kept. / Top 1 of 1 matches,Exit 0
+Reject snapshot duplicate-posting,PASS,Load failed; previous index kept. / Top 1 of 1 matches,Exit 0
+Reject snapshot out-of-range-id,PASS,Load failed; previous index kept. / Top 1 of 1 matches,Exit 0
+"Repeated load, invalid restore, query and EOF",PASS,Top 1 of 1 matches / Load failed; previous index kept.,Exit 0

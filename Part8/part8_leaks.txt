@@ -1,0 +1,997 @@
+Document Search Engine
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 1; skipped: 0; tokens: 2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 1 of 1 matches:
+Distinct query terms: 1
+Term solar | matching documents=1 | total occurrences=1
+1. Document 0 | score=1 | matched query terms=1 | a.txt
+   solar: 1
+   Document total terms=2 | unique terms=2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Load failed; previous index kept.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 1; skipped: 0; tokens: 2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 1 of 1 matches:
+Distinct query terms: 1
+Term solar | matching documents=1 | total occurrences=1
+1. Document 0 | score=1 | matched query terms=1 | a.txt
+   solar: 1
+   Document total terms=2 | unique terms=2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Load failed; previous index kept.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 1; skipped: 0; tokens: 2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 1 of 1 matches:
+Distinct query terms: 1
+Term solar | matching documents=1 | total occurrences=1
+1. Document 0 | score=1 | matched query terms=1 | a.txt
+   solar: 1
+   Document total terms=2 | unique terms=2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Load failed; previous index kept.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 1; skipped: 0; tokens: 2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 1 of 1 matches:
+Distinct query terms: 1
+Term solar | matching documents=1 | total occurrences=1
+1. Document 0 | score=1 | matched query terms=1 | a.txt
+   solar: 1
+   Document total terms=2 | unique terms=2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Load failed; previous index kept.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 1; skipped: 0; tokens: 2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 1 of 1 matches:
+Distinct query terms: 1
+Term solar | matching documents=1 | total occurrences=1
+1. Document 0 | score=1 | matched query terms=1 | a.txt
+   solar: 1
+   Document total terms=2 | unique terms=2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Load failed; previous index kept.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 1; skipped: 0; tokens: 2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 1 of 1 matches:
+Distinct query terms: 1
+Term solar | matching documents=1 | total occurrences=1
+1. Document 0 | score=1 | matched query terms=1 | a.txt
+   solar: 1
+   Document total terms=2 | unique terms=2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Load failed; previous index kept.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 1; skipped: 0; tokens: 2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 1 of 1 matches:
+Distinct query terms: 1
+Term solar | matching documents=1 | total occurrences=1
+1. Document 0 | score=1 | matched query terms=1 | a.txt
+   solar: 1
+   Document total terms=2 | unique terms=2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Load failed; previous index kept.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 1; skipped: 0; tokens: 2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 1 of 1 matches:
+Distinct query terms: 1
+Term solar | matching documents=1 | total occurrences=1
+1. Document 0 | score=1 | matched query terms=1 | a.txt
+   solar: 1
+   Document total terms=2 | unique terms=2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Load failed; previous index kept.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 1; skipped: 0; tokens: 2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 1 of 1 matches:
+Distinct query terms: 1
+Term solar | matching documents=1 | total occurrences=1
+1. Document 0 | score=1 | matched query terms=1 | a.txt
+   solar: 1
+   Document total terms=2 | unique terms=2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Load failed; previous index kept.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 1; skipped: 0; tokens: 2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 1 of 1 matches:
+Distinct query terms: 1
+Term solar | matching documents=1 | total occurrences=1
+1. Document 0 | score=1 | matched query terms=1 | a.txt
+   solar: 1
+   Document total terms=2 | unique terms=2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Load failed; previous index kept.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 1; skipped: 0; tokens: 2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 1 of 1 matches:
+Distinct query terms: 1
+Term solar | matching documents=1 | total occurrences=1
+1. Document 0 | score=1 | matched query terms=1 | a.txt
+   solar: 1
+   Document total terms=2 | unique terms=2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Load failed; previous index kept.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 1; skipped: 0; tokens: 2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 1 of 1 matches:
+Distinct query terms: 1
+Term solar | matching documents=1 | total occurrences=1
+1. Document 0 | score=1 | matched query terms=1 | a.txt
+   solar: 1
+   Document total terms=2 | unique terms=2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Load failed; previous index kept.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 1; skipped: 0; tokens: 2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 1 of 1 matches:
+Distinct query terms: 1
+Term solar | matching documents=1 | total occurrences=1
+1. Document 0 | score=1 | matched query terms=1 | a.txt
+   solar: 1
+   Document total terms=2 | unique terms=2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Load failed; previous index kept.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 1; skipped: 0; tokens: 2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 1 of 1 matches:
+Distinct query terms: 1
+Term solar | matching documents=1 | total occurrences=1
+1. Document 0 | score=1 | matched query terms=1 | a.txt
+   solar: 1
+   Document total terms=2 | unique terms=2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Load failed; previous index kept.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 1; skipped: 0; tokens: 2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 1 of 1 matches:
+Distinct query terms: 1
+Term solar | matching documents=1 | total occurrences=1
+1. Document 0 | score=1 | matched query terms=1 | a.txt
+   solar: 1
+   Document total terms=2 | unique terms=2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Load failed; previous index kept.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 1; skipped: 0; tokens: 2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 1 of 1 matches:
+Distinct query terms: 1
+Term solar | matching documents=1 | total occurrences=1
+1. Document 0 | score=1 | matched query terms=1 | a.txt
+   solar: 1
+   Document total terms=2 | unique terms=2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Load failed; previous index kept.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 1; skipped: 0; tokens: 2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 1 of 1 matches:
+Distinct query terms: 1
+Term solar | matching documents=1 | total occurrences=1
+1. Document 0 | score=1 | matched query terms=1 | a.txt
+   solar: 1
+   Document total terms=2 | unique terms=2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Load failed; previous index kept.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 1; skipped: 0; tokens: 2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 1 of 1 matches:
+Distinct query terms: 1
+Term solar | matching documents=1 | total occurrences=1
+1. Document 0 | score=1 | matched query terms=1 | a.txt
+   solar: 1
+   Document total terms=2 | unique terms=2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Load failed; previous index kept.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 1; skipped: 0; tokens: 2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 1 of 1 matches:
+Distinct query terms: 1
+Term solar | matching documents=1 | total occurrences=1
+1. Document 0 | score=1 | matched query terms=1 | a.txt
+   solar: 1
+   Document total terms=2 | unique terms=2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Load failed; previous index kept.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 1; skipped: 0; tokens: 2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 1 of 1 matches:
+Distinct query terms: 1
+Term solar | matching documents=1 | total occurrences=1
+1. Document 0 | score=1 | matched query terms=1 | a.txt
+   solar: 1
+   Document total terms=2 | unique terms=2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Load failed; previous index kept.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 1; skipped: 0; tokens: 2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 1 of 1 matches:
+Distinct query terms: 1
+Term solar | matching documents=1 | total occurrences=1
+1. Document 0 | score=1 | matched query terms=1 | a.txt
+   solar: 1
+   Document total terms=2 | unique terms=2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Load failed; previous index kept.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 1; skipped: 0; tokens: 2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 1 of 1 matches:
+Distinct query terms: 1
+Term solar | matching documents=1 | total occurrences=1
+1. Document 0 | score=1 | matched query terms=1 | a.txt
+   solar: 1
+   Document total terms=2 | unique terms=2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Load failed; previous index kept.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 1; skipped: 0; tokens: 2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 1 of 1 matches:
+Distinct query terms: 1
+Term solar | matching documents=1 | total occurrences=1
+1. Document 0 | score=1 | matched query terms=1 | a.txt
+   solar: 1
+   Document total terms=2 | unique terms=2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Load failed; previous index kept.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 1; skipped: 0; tokens: 2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 1 of 1 matches:
+Distinct query terms: 1
+Term solar | matching documents=1 | total occurrences=1
+1. Document 0 | score=1 | matched query terms=1 | a.txt
+   solar: 1
+   Document total terms=2 | unique terms=2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Load failed; previous index kept.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 1; skipped: 0; tokens: 2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 1 of 1 matches:
+Distinct query terms: 1
+Term solar | matching documents=1 | total occurrences=1
+1. Document 0 | score=1 | matched query terms=1 | a.txt
+   solar: 1
+   Document total terms=2 | unique terms=2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Load failed; previous index kept.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 1; skipped: 0; tokens: 2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 1 of 1 matches:
+Distinct query terms: 1
+Term solar | matching documents=1 | total occurrences=1
+1. Document 0 | score=1 | matched query terms=1 | a.txt
+   solar: 1
+   Document total terms=2 | unique terms=2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Load failed; previous index kept.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 1; skipped: 0; tokens: 2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 1 of 1 matches:
+Distinct query terms: 1
+Term solar | matching documents=1 | total occurrences=1
+1. Document 0 | score=1 | matched query terms=1 | a.txt
+   solar: 1
+   Document total terms=2 | unique terms=2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Load failed; previous index kept.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 1; skipped: 0; tokens: 2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 1 of 1 matches:
+Distinct query terms: 1
+Term solar | matching documents=1 | total occurrences=1
+1. Document 0 | score=1 | matched query terms=1 | a.txt
+   solar: 1
+   Document total terms=2 | unique terms=2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Load failed; previous index kept.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 1; skipped: 0; tokens: 2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 1 of 1 matches:
+Distinct query terms: 1
+Term solar | matching documents=1 | total occurrences=1
+1. Document 0 | score=1 | matched query terms=1 | a.txt
+   solar: 1
+   Document total terms=2 | unique terms=2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Load failed; previous index kept.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 1; skipped: 0; tokens: 2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 1 of 1 matches:
+Distinct query terms: 1
+Term solar | matching documents=1 | total occurrences=1
+1. Document 0 | score=1 | matched query terms=1 | a.txt
+   solar: 1
+   Document total terms=2 | unique terms=2
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Load failed; previous index kept.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Goodbye.
+Process 93822 is not debuggable. Due to security restrictions, leaks can only show or save contents of readonly memory of restricted processes.
+
+Process:         search [93822]
+Path:            /private/tmp/*/search
+Load Address:    0x10470c000
+Identifier:      search
+Version:         0
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  leaks [93821]
+Target Type:     live task
+
+Date/Time:       2026-12-11 15:50:30.406 +0800
+Launch Time:     2026-12-11 15:50:30.136 +0800
+OS Version:      macOS 27.0.1 (26A434)
+Report Version:  7
+Analysis Tool:   /usr/bin/leaks
+
+Physical footprint:         4672K
+Physical footprint (peak):  4672K
+Idle exit:                  untracked
+----
+
+leaks Report Version: 4.0, multi-line stacks
+Process 93822: 189 nodes malloced for 20 KB
+Process 93822: 0 leaks for 0 total leaked bytes.
+
