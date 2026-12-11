@@ -1,0 +1,42 @@
+COMP1028 Part 4 查询运行记录
+日期 2026-12-05｜macOS｜Clang C11 -O2
+
+改动
+- 移除两段逐词打印的演示函数。正式调用 query_collect() 和 query_results_free()，结构体字段、参数、返回约定和结果行顺序保持原样。
+- 同一个词的索引记录中，每个文档只出现一条。整理这个词时只寻找前面查询词已经建好的行。
+- 结果数组从 8 行容量开始，满了再扩大一倍。737 行需要 8 次结果数组容量分配，旧版每增加一行都调用一次 realloc。
+- query.h 使用 Query_h。三个计数字段保留简短英文注释。
+
+测试方法
+在临时目录使用旧整合版的加载、分词及索引代码，为 140 篇开发文章和完整 737 篇 BBCSports 分别建索引。每套文章独立建索引，两版查询在同一索引上交替运行。737 篇使用独立查询测试入口，旧整合菜单仍保留原来的 200 篇限制。
+每个查询测 5 轮，每轮 300 次，取每轮平均耗时的中位数。单位为 CPU 微秒／次，计时包含查索引、整理与释放查询结果，排除读取文档、建索引、排序和终端输出。the、and、in 是本次旧分词规则保留的常见词，absent 使用确定未收录的测试词。两个语料库分别看旧新版对比，不能把它们当作只改变文档数量的实验。
+
+计时与命中文档数
+开发集 140 篇，索引词 13,114 个，文档词频记录 42,633 条
+Query                    Rows       Old us/query       New us/query
+the                      134             58.580             50.283
+the and in               136            121.300            112.210
+wimbledon                  0             34.350             33.983
+the + absent             134             80.787             71.337
+absent                     0             38.803             38.853
+
+BBCSports 737 篇，索引词 13,325 个，文档词频记录 140,871 条
+Query                    Rows       Old us/query       New us/query
+the                      737            206.497             47.640
+the and in               737            547.620            386.763
+wimbledon                 29             12.487             11.363
+the + absent             737            250.850             95.763
+absent                     0             38.287             38.083
+
+正确性检查
+- 两套数据各 5 组查询均通过。核对了每篇的逐词词频、命中词数、总行数和零命中情况，行序与旧版一致。
+- 边界用例通过 AddressSanitizer 和 UndefinedBehaviorSanitizer。覆盖第一个词不存在、多词重合、文档编号不连续、重复查询词、空查询、重复释放。
+- 在旧整合版的临时副本中替换 query.c 和 query.h，完整编译链接成功。140 篇菜单加载、规范化多词查询、排序和无匹配提示均成功。
+
+140 篇菜单实测摘录
+Choice: Manifest path (Enter = manifest.txt): Loaded: 140; skipped: 0; tokens: 108572
+Choice: Query: Top K (1-200): Top 5 of 8 matches:
+Distinct query terms: 2
+Term solar | matching documents=6 | total occurrences=8
+Term energy | matching documents=4 | total occurrences=10
+Choice: Query: Top K (1-200): No matching documents.

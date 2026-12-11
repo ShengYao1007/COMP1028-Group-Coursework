@@ -1,0 +1,163 @@
+{
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "flags": [
+    "-std=c11",
+    "-O2",
+    "-D_DARWIN_C_SOURCE",
+    "-DNDEBUG"
+  ],
+  "source_sha256": {
+    "collection.c": "135e9bdde20ff0af31e1b9c149f61496e7ad7824ac5d6b0e53c4dad3de2a5c9e",
+    "collection.h": "350125f188e3a235223b5180aa297e7af731115f7483be7d33f1d8d6960e61be",
+    "document.c": "f27b33e12ec5cce556463c71ee6dfb98a8b5f8c66f2aa432f67d8845744d3916",
+    "document.h": "ea2d53510612522fb7328b1c9c276520470987462d99d144cd0ef07268999430",
+    "inverted_index.c": "2c360943e227463b14cd1351fc12567ae24400e9c7f37cbb11e4c17b03ebf79e",
+    "inverted_index.h": "2150623366df6a8472eaefa3ed9176bfcac03ef788eba94fe598dc172952683c",
+    "main.c": "ceac350a6ee3b6b4bccccb149b98d281c64f68c3645b082701da26be70d07f60",
+    "persistent_index.c": "35b44440dadd2cddbc09bd28645bc428929e374f4cbecffd6228f9d1c084d4ee",
+    "persistent_index.h": "5b3b9d62c418206935877ff15e3de5b1423fbd64868746e63411411d127a7ff7",
+    "query.c": "4d3a8c356da8a7a3aa6851b20cf3e4c88e8a446a1adb3b06f77dc8ccb3b8709d",
+    "query.h": "ebeeefe34f4bac79592e17f214d046e6787ccafa852ee98f0c96eb9163009960",
+    "ranking.c": "145fcc8e17c3b6d571f4962ac84dcb45fa88f30e5c16ae15c686f1c601a92791",
+    "ranking.h": "a097b72b96186fc3a3a89879bf98074595654aac08714113a30f4721076a3037",
+    "report.c": "e08e0c03f12dd5a9b8a495fbad845749ae1798894039cd022c7de32588b2cc82",
+    "report.h": "ea4029f9ff1cab2529b910d20af7c864959ec4c8e21c37264ef69cc571b1ea06",
+    "tokenizer.c": "a9e29dffad11bb26a21cb3f29276c8da62bb50bf593e690f660ff7b2e2d7bf8d",
+    "tokenizer.h": "e5016c5b404ea4a3fdd43a831ddafbeda3468829439326c5bd3a9a79f2c0db22"
+  },
+  "cranfield_archive_md5": "1730f7be572d95a5a4b56c59a7b900a5",
+  "build": [
+    {
+      "corpus": "Twenty Newsgroups",
+      "round": 1,
+      "build_ms": 938.925,
+      "documents": 140,
+      "tokens": 108572,
+      "unique_terms": 13114,
+      "postings": 42633,
+      "peak_bytes": 6193152
+    },
+    {
+      "corpus": "Twenty Newsgroups",
+      "round": 2,
+      "build_ms": 907.93,
+      "documents": 140,
+      "tokens": 108572,
+      "unique_terms": 13114,
+      "postings": 42633,
+      "peak_bytes": 6209536
+    },
+    {
+      "corpus": "Twenty Newsgroups",
+      "round": 3,
+      "build_ms": 878.298,
+      "documents": 140,
+      "tokens": 108572,
+      "unique_terms": 13114,
+      "postings": 42633,
+      "peak_bytes": 6209536
+    },
+    {
+      "corpus": "BBCSport",
+      "round": 1,
+      "build_ms": 2837.984,
+      "documents": 737,
+      "tokens": 260080,
+      "unique_terms": 13325,
+      "postings": 140871,
+      "peak_bytes": 8994816
+    },
+    {
+      "corpus": "BBCSport",
+      "round": 2,
+      "build_ms": 2643.487,
+      "documents": 737,
+      "tokens": 260080,
+      "unique_terms": 13325,
+      "postings": 140871,
+      "peak_bytes": 8945664
+    },
+    {
+      "corpus": "BBCSport",
+      "round": 3,
+      "build_ms": 2691.408,
+      "documents": 737,
+      "tokens": 260080,
+      "unique_terms": 13325,
+      "postings": 140871,
+      "peak_bytes": 8994816
+    }
+  ],
+  "search_comparison": [
+    {
+      "corpus": "Twenty Newsgroups",
+      "method": "indexed",
+      "queries": 8,
+      "repetitions": 4000,
+      "mean_us": 23.516749846499998,
+      "qps": 42522.88290377125,
+      "maximum_observed_us": 67.000045,
+      "maximum_query": "the"
+    },
+    {
+      "corpus": "Twenty Newsgroups",
+      "method": "linear",
+      "queries": 8,
+      "repetitions": 120,
+      "mean_us": 1950.9333341083334,
+      "qps": 512.5751774891099,
+      "maximum_observed_us": 2092.999872,
+      "maximum_query": "the"
+    },
+    {
+      "corpus": "BBCSport",
+      "method": "indexed",
+      "queries": 8,
+      "repetitions": 4000,
+      "mean_us": 72.8585000035,
+      "qps": 13725.234529285693,
+      "maximum_observed_us": 695.999945,
+      "maximum_query": "the"
+    },
+    {
+      "corpus": "BBCSport",
+      "method": "linear",
+      "queries": 8,
+      "repetitions": 120,
+      "mean_us": 4224.508331399999,
+      "qps": 236.7139372331645,
+      "maximum_observed_us": 4946.99995,
+      "maximum_query": "the"
+    }
+  ],
+  "process_peak_memory": [
+    {
+      "corpus": "Twenty Newsgroups",
+      "build_plus_indexed_search_peak_bytes": 6275072
+    },
+    {
+      "corpus": "BBCSport",
+      "build_plus_indexed_search_peak_bytes": 9093120
+    }
+  ],
+  "cranfield": {
+    "documents": 1000,
+    "document_id_range": [
+      1,
+      1000
+    ],
+    "queries_run": 225,
+    "queries_in_macro_average": 209,
+    "positive_qrels_in_subset": 1236,
+    "empty_title_and_abstract_ids": [
+      471,
+      995
+    ],
+    "precision_at_5": 0.0354066985645933,
+    "recall_at_5": 0.027334723943223803,
+    "precision_at_10": 0.031100478468899524,
+    "recall_at_10": 0.05014201137104998,
+    "mrr": 0.107026965411256
+  }
+}

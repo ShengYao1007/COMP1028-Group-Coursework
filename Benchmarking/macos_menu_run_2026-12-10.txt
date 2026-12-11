@@ -1,0 +1,1881 @@
+COMP1028｜Mac 测试运行记录
+日期：2026 年 12 月 10 日
+项目：local group working copy
+环境：Mac 本机 shell，Apple Clang，C11
+工具：Codex 在本机启动编译与终端程序，通过脚本依次输入菜单选项。
+运行目录：/tmp/comp1028-mac-check.kUzG0duF/run
+被测程序：/tmp/comp1028-mac-check.kUzG0duF/run/search
+编译结果：成功，编译输出及诊断输出均为空。
+
+结果摘要
+140 篇：全部加载，跳过 0 篇。solar energy 命中 8 篇，显示前 5 篇。
+737 篇：全部加载，跳过 0 篇。tennis wimbledon 命中 62 篇，显示前 5 篇。
+两份数据均测试了无匹配的查询，均成功导出 summary.csv 和 documents.csv。
+BBCSport 逐篇统计 CSV 含 737 条数据。重启后载入索引，排名与词频和保存前一致。
+
+BBCSport 汇总 CSV
+metric,value
+document_count,737
+total_terms,260080
+unique_terms,13325
+posting_count,140871
+
+================================================================
+原有 140 篇：建索引、查询、统计、导出
+================================================================
+Document Search Engine
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 140; skipped: 0; tokens: 108572
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 5 of 8 matches:
+Distinct query terms: 2
+Term solar | matching documents=6 | total occurrences=8
+Term energy | matching documents=4 | total occurrences=10
+1. Document 34 | score=8 | matched query terms=2 | data/development/034_sci.space_59846.txt
+   solar: 1
+   energy: 7
+   Document total terms=1151 | unique terms=481
+2. Document 74 | score=3 | matched query terms=1 | data/development/074_sci.space_59849.txt
+   solar: 3
+   energy: 0
+   Document total terms=2039 | unique terms=905
+3. Document 54 | score=2 | matched query terms=2 | data/development/054_sci.space_59848.txt
+   solar: 1
+   energy: 1
+   Document total terms=2034 | unique terms=943
+4. Document 10 | score=1 | matched query terms=1 | data/development/010_rec.sport.hockey_52550.txt
+   solar: 1
+   energy: 0
+   Document total terms=1161 | unique terms=470
+5. Document 25 | score=1 | matched query terms=1 | data/development/025_comp.windows.x_64831.txt
+   solar: 0
+   energy: 1
+   Document total terms=7318 | unique terms=976
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: No matching documents.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Listed=140 | documents=140 | tokens=108572 | unique=13114 | postings=42633
+Document 0 | data/development/000_alt.atheism_49960.txt | total=1892 | unique=935
+Document 1 | data/development/001_comp.graphics_37261.txt | total=443 | unique=235
+Document 2 | data/development/002_comp.os.ms-windows.misc_10000.txt | total=166 | unique=92
+Document 3 | data/development/003_comp.sys.ibm.pc.hardware_58343.txt | total=156 | unique=93
+Document 4 | data/development/004_comp.sys.mac.hardware_50418.txt | total=391 | unique=210
+Document 5 | data/development/005_comp.windows.x_64830.txt | total=6721 | unique=1316
+Document 6 | data/development/006_misc.forsale_70337.txt | total=128 | unique=95
+Document 7 | data/development/007_rec.autos_101551.txt | total=524 | unique=250
+Document 8 | data/development/008_rec.motorcycles_101725.txt | total=314 | unique=209
+Document 9 | data/development/009_rec.sport.baseball_100521.txt | total=318 | unique=206
+Document 10 | data/development/010_rec.sport.hockey_52550.txt | total=1161 | unique=470
+Document 11 | data/development/011_sci.crypt_14147.txt | total=2176 | unique=734
+Document 12 | data/development/012_sci.electronics_52434.txt | total=388 | unique=246
+Document 13 | data/development/013_sci.med_57110.txt | total=300 | unique=216
+Document 14 | data/development/014_sci.space_59497.txt | total=406 | unique=241
+Document 15 | data/development/015_soc.religion.christian_20361.txt | total=378 | unique=217
+Document 16 | data/development/016_talk.politics.guns_53293.txt | total=400 | unique=213
+Document 17 | data/development/017_talk.politics.mideast_75364.txt | total=268 | unique=174
+Document 18 | data/development/018_talk.politics.misc_124146.txt | total=300 | unique=170
+Document 19 | data/development/019_talk.religion.misc_82757.txt | total=344 | unique=201
+Document 20 | data/development/020_alt.atheism_51060.txt | total=5441 | unique=1303
+Document 21 | data/development/021_comp.graphics_37913.txt | total=160 | unique=117
+Document 22 | data/development/022_comp.os.ms-windows.misc_10001.txt | total=137 | unique=93
+Document 23 | data/development/023_comp.sys.ibm.pc.hardware_58826.txt | total=106 | unique=79
+Document 24 | data/development/024_comp.sys.mac.hardware_50419.txt | total=223 | unique=149
+Document 25 | data/development/025_comp.windows.x_64831.txt | total=7318 | unique=976
+Document 26 | data/development/026_misc.forsale_74150.txt | total=146 | unique=115
+Document 27 | data/development/027_rec.autos_101552.txt | total=237 | unique=160
+Document 28 | data/development/028_rec.motorcycles_102616.txt | total=5852 | unique=1759
+Document 29 | data/development/029_rec.sport.baseball_101666.txt | total=1815 | unique=621
+Document 30 | data/development/030_rec.sport.hockey_52551.txt | total=424 | unique=229
+Document 31 | data/development/031_sci.crypt_14831.txt | total=2949 | unique=903
+Document 32 | data/development/032_sci.electronics_52446.txt | total=891 | unique=456
+Document 33 | data/development/033_sci.med_58043.txt | total=189 | unique=126
+Document 34 | data/development/034_sci.space_59846.txt | total=1151 | unique=481
+Document 35 | data/development/035_soc.religion.christian_20362.txt | total=229 | unique=168
+Document 36 | data/development/036_talk.politics.guns_53294.txt | total=1556 | unique=599
+Document 37 | data/development/037_talk.politics.mideast_75365.txt | total=332 | unique=197
+Document 38 | data/development/038_talk.politics.misc_176845.txt | total=345 | unique=208
+Document 39 | data/development/039_talk.religion.misc_82758.txt | total=309 | unique=185
+Document 40 | data/development/040_alt.atheism_51119.txt | total=815 | unique=370
+Document 41 | data/development/041_comp.graphics_37914.txt | total=312 | unique=194
+Document 42 | data/development/042_comp.os.ms-windows.misc_10002.txt | total=203 | unique=137
+Document 43 | data/development/043_comp.sys.ibm.pc.hardware_58827.txt | total=443 | unique=273
+Document 44 | data/development/044_comp.sys.mac.hardware_50420.txt | total=192 | unique=133
+Document 45 | data/development/045_comp.windows.x_66189.txt | total=3895 | unique=1098
+Document 46 | data/development/046_misc.forsale_74720.txt | total=120 | unique=86
+Document 47 | data/development/047_rec.autos_101553.txt | total=118 | unique=78
+Document 48 | data/development/048_rec.motorcycles_103117.txt | total=578 | unique=324
+Document 49 | data/development/049_rec.sport.baseball_102151.txt | total=378 | unique=248
+Document 50 | data/development/050_rec.sport.hockey_52552.txt | total=292 | unique=203
+Document 51 | data/development/051_sci.crypt_14832.txt | total=1527 | unique=582
+Document 52 | data/development/052_sci.electronics_52464.txt | total=584 | unique=325
+Document 53 | data/development/053_sci.med_58044.txt | total=1602 | unique=766
+Document 54 | data/development/054_sci.space_59848.txt | total=2034 | unique=943
+Document 55 | data/development/055_soc.religion.christian_20363.txt | total=418 | unique=239
+Document 56 | data/development/056_talk.politics.guns_53295.txt | total=394 | unique=262
+Document 57 | data/development/057_talk.politics.mideast_75366.txt | total=353 | unique=212
+Document 58 | data/development/058_talk.politics.misc_176846.txt | total=427 | unique=229
+Document 59 | data/development/059_talk.religion.misc_82759.txt | total=354 | unique=220
+Document 60 | data/development/060_alt.atheism_51120.txt | total=336 | unique=215
+Document 61 | data/development/061_comp.graphics_37915.txt | total=236 | unique=148
+Document 62 | data/development/062_comp.os.ms-windows.misc_10003.txt | total=321 | unique=186
+Document 63 | data/development/063_comp.sys.ibm.pc.hardware_58828.txt | total=362 | unique=185
+Document 64 | data/development/064_comp.sys.mac.hardware_50421.txt | total=249 | unique=147
+Document 65 | data/development/065_comp.windows.x_66322.txt | total=9787 | unique=2010
+Document 66 | data/development/066_misc.forsale_74721.txt | total=163 | unique=117
+Document 67 | data/development/067_rec.autos_101554.txt | total=128 | unique=87
+Document 68 | data/development/068_rec.motorcycles_103118.txt | total=237 | unique=143
+Document 69 | data/development/069_rec.sport.baseball_102584.txt | total=336 | unique=222
+Document 70 | data/development/070_rec.sport.hockey_52553.txt | total=177 | unique=126
+Document 71 | data/development/071_sci.crypt_14982.txt | total=147 | unique=111
+Document 72 | data/development/072_sci.electronics_52717.txt | total=124 | unique=98
+Document 73 | data/development/073_sci.med_58045.txt | total=850 | unique=416
+Document 74 | data/development/074_sci.space_59849.txt | total=2039 | unique=905
+Document 75 | data/development/075_soc.religion.christian_20364.txt | total=108 | unique=79
+Document 76 | data/development/076_talk.politics.guns_53296.txt | total=3348 | unique=1108
+Document 77 | data/development/077_talk.politics.mideast_75367.txt | total=353 | unique=202
+Document 78 | data/development/078_talk.politics.misc_176847.txt | total=269 | unique=165
+Document 79 | data/development/079_talk.religion.misc_82760.txt | total=143 | unique=107
+Document 80 | data/development/080_alt.atheism_51121.txt | total=224 | unique=152
+Document 81 | data/development/081_comp.graphics_37916.txt | total=174 | unique=119
+Document 82 | data/development/082_comp.os.ms-windows.misc_10004.txt | total=197 | unique=134
+Document 83 | data/development/083_comp.sys.ibm.pc.hardware_58829.txt | total=185 | unique=128
+Document 84 | data/development/084_comp.sys.mac.hardware_50422.txt | total=223 | unique=136
+Document 85 | data/development/085_comp.windows.x_66398.txt | total=337 | unique=194
+Document 86 | data/development/086_misc.forsale_74722.txt | total=239 | unique=134
+Document 87 | data/development/087_rec.autos_101555.txt | total=357 | unique=227
+Document 88 | data/development/088_rec.motorcycles_103119.txt | total=149 | unique=102
+Document 89 | data/development/089_rec.sport.baseball_102585.txt | total=168 | unique=131
+Document 90 | data/development/090_rec.sport.hockey_52554.txt | total=112 | unique=81
+Document 91 | data/development/091_sci.crypt_14983.txt | total=173 | unique=128
+Document 92 | data/development/092_sci.electronics_52718.txt | total=141 | unique=101
+Document 93 | data/development/093_sci.med_58046.txt | total=105 | unique=83
+Document 94 | data/development/094_sci.space_59850.txt | total=2070 | unique=758
+Document 95 | data/development/095_soc.religion.christian_20365.txt | total=107 | unique=77
+Document 96 | data/development/096_talk.politics.guns_53297.txt | total=393 | unique=217
+Document 97 | data/development/097_talk.politics.mideast_75369.txt | total=247 | unique=161
+Document 98 | data/development/098_talk.politics.misc_176849.txt | total=387 | unique=242
+Document 99 | data/development/099_talk.religion.misc_82761.txt | total=242 | unique=164
+Document 100 | data/development/100_alt.atheism_51122.txt | total=962 | unique=391
+Document 101 | data/development/101_comp.graphics_37917.txt | total=292 | unique=192
+Document 102 | data/development/102_comp.os.ms-windows.misc_10005.txt | total=176 | unique=132
+Document 103 | data/development/103_comp.sys.ibm.pc.hardware_58830.txt | total=263 | unique=165
+Document 104 | data/development/104_comp.sys.mac.hardware_50423.txt | total=157 | unique=95
+Document 105 | data/development/105_comp.windows.x_66399.txt | total=179 | unique=125
+Document 106 | data/development/106_misc.forsale_74723.txt | total=242 | unique=151
+Document 107 | data/development/107_rec.autos_101556.txt | total=147 | unique=107
+Document 108 | data/development/108_rec.motorcycles_103120.txt | total=296 | unique=182
+Document 109 | data/development/109_rec.sport.baseball_102586.txt | total=100 | unique=74
+Document 110 | data/development/110_rec.sport.hockey_52555.txt | total=392 | unique=238
+Document 111 | data/development/111_sci.crypt_14984.txt | total=601 | unique=299
+Document 112 | data/development/112_sci.electronics_52719.txt | total=279 | unique=176
+Document 113 | data/development/113_sci.med_58047.txt | total=208 | unique=133
+Document 114 | data/development/114_sci.space_59870.txt | total=1536 | unique=637
+Document 115 | data/development/115_soc.religion.christian_20487.txt | total=240 | unique=154
+Document 116 | data/development/116_talk.politics.guns_53298.txt | total=163 | unique=126
+Document 117 | data/development/117_talk.politics.mideast_75370.txt | total=3371 | unique=1220
+Document 118 | data/development/118_talk.politics.misc_176850.txt | total=351 | unique=214
+Document 119 | data/development/119_talk.religion.misc_82762.txt | total=664 | unique=340
+Document 120 | data/development/120_alt.atheism_51123.txt | total=181 | unique=125
+Document 121 | data/development/121_comp.graphics_37918.txt | total=142 | unique=96
+Document 122 | data/development/122_comp.os.ms-windows.misc_10006.txt | total=311 | unique=191
+Document 123 | data/development/123_comp.sys.ibm.pc.hardware_58831.txt | total=153 | unique=106
+Document 124 | data/development/124_comp.sys.mac.hardware_50424.txt | total=242 | unique=151
+Document 125 | data/development/125_comp.windows.x_66400.txt | total=204 | unique=141
+Document 126 | data/development/126_misc.forsale_74724.txt | total=76 | unique=57
+Document 127 | data/development/127_rec.autos_101557.txt | total=208 | unique=145
+Document 128 | data/development/128_rec.motorcycles_103121.txt | total=242 | unique=157
+Document 129 | data/development/129_rec.sport.baseball_102587.txt | total=434 | unique=267
+Document 130 | data/development/130_rec.sport.hockey_52556.txt | total=136 | unique=99
+Document 131 | data/development/131_sci.crypt_14985.txt | total=211 | unique=155
+Document 132 | data/development/132_sci.electronics_52720.txt | total=212 | unique=149
+Document 133 | data/development/133_sci.med_58048.txt | total=111 | unique=81
+Document 134 | data/development/134_sci.space_59871.txt | total=1955 | unique=976
+Document 135 | data/development/135_soc.religion.christian_20488.txt | total=3113 | unique=866
+Document 136 | data/development/136_talk.politics.guns_53299.txt | total=559 | unique=272
+Document 137 | data/development/137_talk.politics.mideast_75371.txt | total=613 | unique=352
+Document 138 | data/development/138_talk.politics.misc_176851.txt | total=471 | unique=264
+Document 139 | data/development/139_talk.religion.misc_82763.txt | total=413 | unique=217
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Saved summary.csv and documents.csv.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Goodbye.
+
+================================================================
+BBCSport 737 篇：建索引、查询、统计、导出、保存索引
+================================================================
+Document Search Engine
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Manifest path (Enter = manifest.txt): Loaded: 737; skipped: 0; tokens: 260080
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 5 of 62 matches:
+Distinct query terms: 2
+Term tennis | matching documents=45 | total occurrences=77
+Term wimbledon | matching documents=29 | total occurrences=46
+1. Document 709 | score=9 | matched query terms=2 | data/bbcsport/tennis/073.txt
+   tennis: 8
+   wimbledon: 1
+   Document total terms=636 | unique terms=287
+2. Document 711 | score=7 | matched query terms=2 | data/bbcsport/tennis/075.txt
+   tennis: 1
+   wimbledon: 6
+   Document total terms=703 | unique terms=340
+3. Document 648 | score=6 | matched query terms=2 | data/bbcsport/tennis/012.txt
+   tennis: 2
+   wimbledon: 4
+   Document total terms=257 | unique terms=148
+4. Document 654 | score=6 | matched query terms=2 | data/bbcsport/tennis/018.txt
+   tennis: 2
+   wimbledon: 4
+   Document total terms=257 | unique terms=148
+5. Document 663 | score=5 | matched query terms=2 | data/bbcsport/tennis/027.txt
+   tennis: 4
+   wimbledon: 1
+   Document total terms=324 | unique terms=173
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: No matching documents.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Listed=737 | documents=737 | tokens=260080 | unique=13325 | postings=140871
+Document 0 | data/bbcsport/athletics/001.txt | total=221 | unique=141
+Document 1 | data/bbcsport/athletics/002.txt | total=156 | unique=107
+Document 2 | data/bbcsport/athletics/003.txt | total=396 | unique=209
+Document 3 | data/bbcsport/athletics/004.txt | total=196 | unique=125
+Document 4 | data/bbcsport/athletics/005.txt | total=184 | unique=122
+Document 5 | data/bbcsport/athletics/006.txt | total=153 | unique=106
+Document 6 | data/bbcsport/athletics/007.txt | total=133 | unique=100
+Document 7 | data/bbcsport/athletics/008.txt | total=238 | unique=134
+Document 8 | data/bbcsport/athletics/009.txt | total=415 | unique=240
+Document 9 | data/bbcsport/athletics/010.txt | total=260 | unique=139
+Document 10 | data/bbcsport/athletics/011.txt | total=197 | unique=119
+Document 11 | data/bbcsport/athletics/012.txt | total=232 | unique=142
+Document 12 | data/bbcsport/athletics/013.txt | total=326 | unique=177
+Document 13 | data/bbcsport/athletics/014.txt | total=500 | unique=282
+Document 14 | data/bbcsport/athletics/015.txt | total=148 | unique=101
+Document 15 | data/bbcsport/athletics/016.txt | total=265 | unique=157
+Document 16 | data/bbcsport/athletics/017.txt | total=259 | unique=148
+Document 17 | data/bbcsport/athletics/018.txt | total=258 | unique=161
+Document 18 | data/bbcsport/athletics/019.txt | total=143 | unique=98
+Document 19 | data/bbcsport/athletics/020.txt | total=232 | unique=142
+Document 20 | data/bbcsport/athletics/021.txt | total=272 | unique=159
+Document 21 | data/bbcsport/athletics/022.txt | total=231 | unique=143
+Document 22 | data/bbcsport/athletics/023.txt | total=414 | unique=218
+Document 23 | data/bbcsport/athletics/024.txt | total=171 | unique=120
+Document 24 | data/bbcsport/athletics/025.txt | total=300 | unique=156
+Document 25 | data/bbcsport/athletics/026.txt | total=165 | unique=102
+Document 26 | data/bbcsport/athletics/027.txt | total=172 | unique=105
+Document 27 | data/bbcsport/athletics/028.txt | total=338 | unique=180
+Document 28 | data/bbcsport/athletics/029.txt | total=143 | unique=100
+Document 29 | data/bbcsport/athletics/030.txt | total=758 | unique=389
+Document 30 | data/bbcsport/athletics/031.txt | total=153 | unique=110
+Document 31 | data/bbcsport/athletics/032.txt | total=212 | unique=132
+Document 32 | data/bbcsport/athletics/033.txt | total=259 | unique=151
+Document 33 | data/bbcsport/athletics/034.txt | total=966 | unique=422
+Document 34 | data/bbcsport/athletics/035.txt | total=314 | unique=187
+Document 35 | data/bbcsport/athletics/036.txt | total=224 | unique=143
+Document 36 | data/bbcsport/athletics/037.txt | total=285 | unique=165
+Document 37 | data/bbcsport/athletics/038.txt | total=407 | unique=184
+Document 38 | data/bbcsport/athletics/039.txt | total=174 | unique=107
+Document 39 | data/bbcsport/athletics/040.txt | total=757 | unique=354
+Document 40 | data/bbcsport/athletics/041.txt | total=229 | unique=126
+Document 41 | data/bbcsport/athletics/042.txt | total=233 | unique=138
+Document 42 | data/bbcsport/athletics/043.txt | total=507 | unique=276
+Document 43 | data/bbcsport/athletics/044.txt | total=287 | unique=163
+Document 44 | data/bbcsport/athletics/045.txt | total=309 | unique=181
+Document 45 | data/bbcsport/athletics/046.txt | total=199 | unique=135
+Document 46 | data/bbcsport/athletics/047.txt | total=292 | unique=169
+Document 47 | data/bbcsport/athletics/048.txt | total=423 | unique=223
+Document 48 | data/bbcsport/athletics/049.txt | total=470 | unique=245
+Document 49 | data/bbcsport/athletics/050.txt | total=266 | unique=152
+Document 50 | data/bbcsport/athletics/051.txt | total=279 | unique=159
+Document 51 | data/bbcsport/athletics/052.txt | total=146 | unique=104
+Document 52 | data/bbcsport/athletics/053.txt | total=165 | unique=106
+Document 53 | data/bbcsport/athletics/054.txt | total=303 | unique=174
+Document 54 | data/bbcsport/athletics/055.txt | total=264 | unique=159
+Document 55 | data/bbcsport/athletics/056.txt | total=144 | unique=96
+Document 56 | data/bbcsport/athletics/057.txt | total=794 | unique=366
+Document 57 | data/bbcsport/athletics/058.txt | total=939 | unique=395
+Document 58 | data/bbcsport/athletics/059.txt | total=696 | unique=320
+Document 59 | data/bbcsport/athletics/060.txt | total=419 | unique=236
+Document 60 | data/bbcsport/athletics/061.txt | total=716 | unique=316
+Document 61 | data/bbcsport/athletics/062.txt | total=243 | unique=146
+Document 62 | data/bbcsport/athletics/063.txt | total=287 | unique=165
+Document 63 | data/bbcsport/athletics/064.txt | total=214 | unique=142
+Document 64 | data/bbcsport/athletics/065.txt | total=289 | unique=165
+Document 65 | data/bbcsport/athletics/066.txt | total=827 | unique=396
+Document 66 | data/bbcsport/athletics/067.txt | total=187 | unique=119
+Document 67 | data/bbcsport/athletics/068.txt | total=661 | unique=327
+Document 68 | data/bbcsport/athletics/069.txt | total=869 | unique=410
+Document 69 | data/bbcsport/athletics/070.txt | total=711 | unique=336
+Document 70 | data/bbcsport/athletics/071.txt | total=207 | unique=131
+Document 71 | data/bbcsport/athletics/072.txt | total=587 | unique=286
+Document 72 | data/bbcsport/athletics/073.txt | total=189 | unique=116
+Document 73 | data/bbcsport/athletics/074.txt | total=139 | unique=92
+Document 74 | data/bbcsport/athletics/075.txt | total=549 | unique=262
+Document 75 | data/bbcsport/athletics/076.txt | total=232 | unique=144
+Document 76 | data/bbcsport/athletics/077.txt | total=133 | unique=94
+Document 77 | data/bbcsport/athletics/078.txt | total=179 | unique=120
+Document 78 | data/bbcsport/athletics/079.txt | total=243 | unique=143
+Document 79 | data/bbcsport/athletics/080.txt | total=224 | unique=127
+Document 80 | data/bbcsport/athletics/081.txt | total=343 | unique=193
+Document 81 | data/bbcsport/athletics/082.txt | total=395 | unique=199
+Document 82 | data/bbcsport/athletics/083.txt | total=130 | unique=95
+Document 83 | data/bbcsport/athletics/084.txt | total=146 | unique=104
+Document 84 | data/bbcsport/athletics/085.txt | total=141 | unique=110
+Document 85 | data/bbcsport/athletics/086.txt | total=185 | unique=116
+Document 86 | data/bbcsport/athletics/087.txt | total=198 | unique=120
+Document 87 | data/bbcsport/athletics/088.txt | total=471 | unique=245
+Document 88 | data/bbcsport/athletics/089.txt | total=297 | unique=165
+Document 89 | data/bbcsport/athletics/090.txt | total=354 | unique=208
+Document 90 | data/bbcsport/athletics/091.txt | total=305 | unique=197
+Document 91 | data/bbcsport/athletics/092.txt | total=150 | unique=102
+Document 92 | data/bbcsport/athletics/093.txt | total=795 | unique=357
+Document 93 | data/bbcsport/athletics/094.txt | total=230 | unique=141
+Document 94 | data/bbcsport/athletics/095.txt | total=170 | unique=109
+Document 95 | data/bbcsport/athletics/096.txt | total=178 | unique=106
+Document 96 | data/bbcsport/athletics/097.txt | total=407 | unique=209
+Document 97 | data/bbcsport/athletics/098.txt | total=200 | unique=124
+Document 98 | data/bbcsport/athletics/099.txt | total=316 | unique=161
+Document 99 | data/bbcsport/athletics/100.txt | total=253 | unique=129
+Document 100 | data/bbcsport/athletics/101.txt | total=171 | unique=111
+Document 101 | data/bbcsport/cricket/001.txt | total=566 | unique=281
+Document 102 | data/bbcsport/cricket/002.txt | total=830 | unique=304
+Document 103 | data/bbcsport/cricket/003.txt | total=447 | unique=252
+Document 104 | data/bbcsport/cricket/004.txt | total=413 | unique=246
+Document 105 | data/bbcsport/cricket/005.txt | total=236 | unique=151
+Document 106 | data/bbcsport/cricket/006.txt | total=150 | unique=105
+Document 107 | data/bbcsport/cricket/007.txt | total=341 | unique=205
+Document 108 | data/bbcsport/cricket/008.txt | total=350 | unique=191
+Document 109 | data/bbcsport/cricket/009.txt | total=420 | unique=220
+Document 110 | data/bbcsport/cricket/010.txt | total=256 | unique=170
+Document 111 | data/bbcsport/cricket/011.txt | total=191 | unique=127
+Document 112 | data/bbcsport/cricket/012.txt | total=389 | unique=204
+Document 113 | data/bbcsport/cricket/013.txt | total=655 | unique=338
+Document 114 | data/bbcsport/cricket/014.txt | total=281 | unique=184
+Document 115 | data/bbcsport/cricket/015.txt | total=379 | unique=215
+Document 116 | data/bbcsport/cricket/016.txt | total=335 | unique=184
+Document 117 | data/bbcsport/cricket/017.txt | total=185 | unique=129
+Document 118 | data/bbcsport/cricket/018.txt | total=234 | unique=142
+Document 119 | data/bbcsport/cricket/019.txt | total=434 | unique=240
+Document 120 | data/bbcsport/cricket/020.txt | total=311 | unique=172
+Document 121 | data/bbcsport/cricket/021.txt | total=185 | unique=129
+Document 122 | data/bbcsport/cricket/022.txt | total=335 | unique=200
+Document 123 | data/bbcsport/cricket/023.txt | total=465 | unique=249
+Document 124 | data/bbcsport/cricket/024.txt | total=529 | unique=276
+Document 125 | data/bbcsport/cricket/025.txt | total=235 | unique=149
+Document 126 | data/bbcsport/cricket/026.txt | total=534 | unique=319
+Document 127 | data/bbcsport/cricket/027.txt | total=385 | unique=229
+Document 128 | data/bbcsport/cricket/028.txt | total=413 | unique=242
+Document 129 | data/bbcsport/cricket/029.txt | total=464 | unique=250
+Document 130 | data/bbcsport/cricket/030.txt | total=662 | unique=335
+Document 131 | data/bbcsport/cricket/031.txt | total=233 | unique=158
+Document 132 | data/bbcsport/cricket/032.txt | total=529 | unique=276
+Document 133 | data/bbcsport/cricket/033.txt | total=235 | unique=149
+Document 134 | data/bbcsport/cricket/034.txt | total=380 | unique=228
+Document 135 | data/bbcsport/cricket/035.txt | total=333 | unique=190
+Document 136 | data/bbcsport/cricket/036.txt | total=377 | unique=212
+Document 137 | data/bbcsport/cricket/037.txt | total=385 | unique=211
+Document 138 | data/bbcsport/cricket/038.txt | total=414 | unique=228
+Document 139 | data/bbcsport/cricket/039.txt | total=185 | unique=114
+Document 140 | data/bbcsport/cricket/040.txt | total=337 | unique=205
+Document 141 | data/bbcsport/cricket/041.txt | total=553 | unique=310
+Document 142 | data/bbcsport/cricket/042.txt | total=350 | unique=212
+Document 143 | data/bbcsport/cricket/043.txt | total=384 | unique=240
+Document 144 | data/bbcsport/cricket/044.txt | total=519 | unique=279
+Document 145 | data/bbcsport/cricket/045.txt | total=623 | unique=302
+Document 146 | data/bbcsport/cricket/046.txt | total=477 | unique=250
+Document 147 | data/bbcsport/cricket/047.txt | total=439 | unique=238
+Document 148 | data/bbcsport/cricket/048.txt | total=541 | unique=265
+Document 149 | data/bbcsport/cricket/049.txt | total=357 | unique=211
+Document 150 | data/bbcsport/cricket/050.txt | total=516 | unique=296
+Document 151 | data/bbcsport/cricket/051.txt | total=567 | unique=294
+Document 152 | data/bbcsport/cricket/052.txt | total=181 | unique=130
+Document 153 | data/bbcsport/cricket/053.txt | total=182 | unique=130
+Document 154 | data/bbcsport/cricket/054.txt | total=209 | unique=158
+Document 155 | data/bbcsport/cricket/055.txt | total=167 | unique=111
+Document 156 | data/bbcsport/cricket/056.txt | total=615 | unique=320
+Document 157 | data/bbcsport/cricket/057.txt | total=275 | unique=169
+Document 158 | data/bbcsport/cricket/058.txt | total=287 | unique=167
+Document 159 | data/bbcsport/cricket/059.txt | total=480 | unique=281
+Document 160 | data/bbcsport/cricket/060.txt | total=344 | unique=213
+Document 161 | data/bbcsport/cricket/061.txt | total=344 | unique=213
+Document 162 | data/bbcsport/cricket/062.txt | total=129 | unique=90
+Document 163 | data/bbcsport/cricket/063.txt | total=551 | unique=286
+Document 164 | data/bbcsport/cricket/064.txt | total=356 | unique=211
+Document 165 | data/bbcsport/cricket/065.txt | total=207 | unique=145
+Document 166 | data/bbcsport/cricket/066.txt | total=360 | unique=207
+Document 167 | data/bbcsport/cricket/067.txt | total=445 | unique=253
+Document 168 | data/bbcsport/cricket/068.txt | total=741 | unique=353
+Document 169 | data/bbcsport/cricket/069.txt | total=542 | unique=270
+Document 170 | data/bbcsport/cricket/070.txt | total=436 | unique=252
+Document 171 | data/bbcsport/cricket/071.txt | total=552 | unique=301
+Document 172 | data/bbcsport/cricket/072.txt | total=166 | unique=117
+Document 173 | data/bbcsport/cricket/073.txt | total=524 | unique=283
+Document 174 | data/bbcsport/cricket/074.txt | total=462 | unique=252
+Document 175 | data/bbcsport/cricket/075.txt | total=698 | unique=360
+Document 176 | data/bbcsport/cricket/076.txt | total=332 | unique=181
+Document 177 | data/bbcsport/cricket/077.txt | total=517 | unique=257
+Document 178 | data/bbcsport/cricket/078.txt | total=171 | unique=113
+Document 179 | data/bbcsport/cricket/079.txt | total=263 | unique=159
+Document 180 | data/bbcsport/cricket/080.txt | total=1713 | unique=548
+Document 181 | data/bbcsport/cricket/081.txt | total=637 | unique=315
+Document 182 | data/bbcsport/cricket/082.txt | total=381 | unique=208
+Document 183 | data/bbcsport/cricket/083.txt | total=581 | unique=309
+Document 184 | data/bbcsport/cricket/084.txt | total=583 | unique=297
+Document 185 | data/bbcsport/cricket/085.txt | total=370 | unique=193
+Document 186 | data/bbcsport/cricket/086.txt | total=473 | unique=263
+Document 187 | data/bbcsport/cricket/087.txt | total=385 | unique=223
+Document 188 | data/bbcsport/cricket/088.txt | total=386 | unique=223
+Document 189 | data/bbcsport/cricket/089.txt | total=539 | unique=280
+Document 190 | data/bbcsport/cricket/090.txt | total=509 | unique=267
+Document 191 | data/bbcsport/cricket/091.txt | total=188 | unique=129
+Document 192 | data/bbcsport/cricket/092.txt | total=291 | unique=179
+Document 193 | data/bbcsport/cricket/093.txt | total=506 | unique=289
+Document 194 | data/bbcsport/cricket/094.txt | total=134 | unique=89
+Document 195 | data/bbcsport/cricket/095.txt | total=298 | unique=161
+Document 196 | data/bbcsport/cricket/096.txt | total=754 | unique=340
+Document 197 | data/bbcsport/cricket/097.txt | total=196 | unique=123
+Document 198 | data/bbcsport/cricket/098.txt | total=417 | unique=217
+Document 199 | data/bbcsport/cricket/099.txt | total=268 | unique=164
+Document 200 | data/bbcsport/cricket/100.txt | total=425 | unique=224
+Document 201 | data/bbcsport/cricket/101.txt | total=194 | unique=123
+Document 202 | data/bbcsport/cricket/102.txt | total=275 | unique=179
+Document 203 | data/bbcsport/cricket/103.txt | total=224 | unique=140
+Document 204 | data/bbcsport/cricket/104.txt | total=106 | unique=79
+Document 205 | data/bbcsport/cricket/105.txt | total=198 | unique=141
+Document 206 | data/bbcsport/cricket/106.txt | total=403 | unique=222
+Document 207 | data/bbcsport/cricket/107.txt | total=372 | unique=222
+Document 208 | data/bbcsport/cricket/108.txt | total=511 | unique=245
+Document 209 | data/bbcsport/cricket/109.txt | total=323 | unique=199
+Document 210 | data/bbcsport/cricket/110.txt | total=586 | unique=302
+Document 211 | data/bbcsport/cricket/111.txt | total=208 | unique=147
+Document 212 | data/bbcsport/cricket/112.txt | total=206 | unique=121
+Document 213 | data/bbcsport/cricket/113.txt | total=449 | unique=243
+Document 214 | data/bbcsport/cricket/114.txt | total=552 | unique=313
+Document 215 | data/bbcsport/cricket/115.txt | total=432 | unique=245
+Document 216 | data/bbcsport/cricket/116.txt | total=153 | unique=107
+Document 217 | data/bbcsport/cricket/117.txt | total=480 | unique=239
+Document 218 | data/bbcsport/cricket/118.txt | total=178 | unique=117
+Document 219 | data/bbcsport/cricket/119.txt | total=413 | unique=228
+Document 220 | data/bbcsport/cricket/120.txt | total=312 | unique=196
+Document 221 | data/bbcsport/cricket/121.txt | total=298 | unique=169
+Document 222 | data/bbcsport/cricket/122.txt | total=307 | unique=171
+Document 223 | data/bbcsport/cricket/123.txt | total=240 | unique=134
+Document 224 | data/bbcsport/cricket/124.txt | total=261 | unique=164
+Document 225 | data/bbcsport/football/001.txt | total=550 | unique=290
+Document 226 | data/bbcsport/football/002.txt | total=271 | unique=158
+Document 227 | data/bbcsport/football/003.txt | total=440 | unique=212
+Document 228 | data/bbcsport/football/004.txt | total=150 | unique=100
+Document 229 | data/bbcsport/football/005.txt | total=245 | unique=144
+Document 230 | data/bbcsport/football/006.txt | total=385 | unique=214
+Document 231 | data/bbcsport/football/007.txt | total=639 | unique=332
+Document 232 | data/bbcsport/football/008.txt | total=359 | unique=191
+Document 233 | data/bbcsport/football/009.txt | total=171 | unique=107
+Document 234 | data/bbcsport/football/010.txt | total=619 | unique=315
+Document 235 | data/bbcsport/football/011.txt | total=652 | unique=329
+Document 236 | data/bbcsport/football/012.txt | total=582 | unique=303
+Document 237 | data/bbcsport/football/013.txt | total=465 | unique=229
+Document 238 | data/bbcsport/football/014.txt | total=515 | unique=251
+Document 239 | data/bbcsport/football/015.txt | total=444 | unique=232
+Document 240 | data/bbcsport/football/016.txt | total=230 | unique=142
+Document 241 | data/bbcsport/football/017.txt | total=458 | unique=237
+Document 242 | data/bbcsport/football/018.txt | total=1383 | unique=486
+Document 243 | data/bbcsport/football/019.txt | total=253 | unique=134
+Document 244 | data/bbcsport/football/020.txt | total=315 | unique=175
+Document 245 | data/bbcsport/football/021.txt | total=668 | unique=287
+Document 246 | data/bbcsport/football/022.txt | total=160 | unique=105
+Document 247 | data/bbcsport/football/023.txt | total=207 | unique=135
+Document 248 | data/bbcsport/football/024.txt | total=1065 | unique=489
+Document 249 | data/bbcsport/football/025.txt | total=510 | unique=248
+Document 250 | data/bbcsport/football/026.txt | total=197 | unique=135
+Document 251 | data/bbcsport/football/027.txt | total=1384 | unique=486
+Document 252 | data/bbcsport/football/028.txt | total=328 | unique=168
+Document 253 | data/bbcsport/football/029.txt | total=232 | unique=138
+Document 254 | data/bbcsport/football/030.txt | total=308 | unique=177
+Document 255 | data/bbcsport/football/031.txt | total=302 | unique=174
+Document 256 | data/bbcsport/football/032.txt | total=426 | unique=219
+Document 257 | data/bbcsport/football/033.txt | total=160 | unique=111
+Document 258 | data/bbcsport/football/034.txt | total=253 | unique=143
+Document 259 | data/bbcsport/football/035.txt | total=214 | unique=147
+Document 260 | data/bbcsport/football/036.txt | total=144 | unique=97
+Document 261 | data/bbcsport/football/037.txt | total=252 | unique=148
+Document 262 | data/bbcsport/football/038.txt | total=248 | unique=135
+Document 263 | data/bbcsport/football/039.txt | total=357 | unique=183
+Document 264 | data/bbcsport/football/040.txt | total=302 | unique=105
+Document 265 | data/bbcsport/football/041.txt | total=165 | unique=105
+Document 266 | data/bbcsport/football/042.txt | total=152 | unique=101
+Document 267 | data/bbcsport/football/043.txt | total=353 | unique=183
+Document 268 | data/bbcsport/football/044.txt | total=254 | unique=158
+Document 269 | data/bbcsport/football/045.txt | total=528 | unique=283
+Document 270 | data/bbcsport/football/046.txt | total=395 | unique=208
+Document 271 | data/bbcsport/football/047.txt | total=161 | unique=99
+Document 272 | data/bbcsport/football/048.txt | total=433 | unique=202
+Document 273 | data/bbcsport/football/049.txt | total=153 | unique=101
+Document 274 | data/bbcsport/football/050.txt | total=229 | unique=143
+Document 275 | data/bbcsport/football/051.txt | total=303 | unique=173
+Document 276 | data/bbcsport/football/052.txt | total=458 | unique=253
+Document 277 | data/bbcsport/football/053.txt | total=353 | unique=199
+Document 278 | data/bbcsport/football/054.txt | total=165 | unique=104
+Document 279 | data/bbcsport/football/055.txt | total=263 | unique=152
+Document 280 | data/bbcsport/football/056.txt | total=328 | unique=177
+Document 281 | data/bbcsport/football/057.txt | total=238 | unique=158
+Document 282 | data/bbcsport/football/058.txt | total=465 | unique=240
+Document 283 | data/bbcsport/football/059.txt | total=218 | unique=139
+Document 284 | data/bbcsport/football/060.txt | total=310 | unique=167
+Document 285 | data/bbcsport/football/061.txt | total=320 | unique=167
+Document 286 | data/bbcsport/football/062.txt | total=299 | unique=165
+Document 287 | data/bbcsport/football/063.txt | total=316 | unique=175
+Document 288 | data/bbcsport/football/064.txt | total=389 | unique=208
+Document 289 | data/bbcsport/football/065.txt | total=269 | unique=149
+Document 290 | data/bbcsport/football/066.txt | total=524 | unique=249
+Document 291 | data/bbcsport/football/067.txt | total=179 | unique=117
+Document 292 | data/bbcsport/football/068.txt | total=156 | unique=100
+Document 293 | data/bbcsport/football/069.txt | total=533 | unique=275
+Document 294 | data/bbcsport/football/070.txt | total=221 | unique=141
+Document 295 | data/bbcsport/football/071.txt | total=186 | unique=125
+Document 296 | data/bbcsport/football/072.txt | total=339 | unique=199
+Document 297 | data/bbcsport/football/073.txt | total=140 | unique=98
+Document 298 | data/bbcsport/football/074.txt | total=256 | unique=149
+Document 299 | data/bbcsport/football/075.txt | total=258 | unique=163
+Document 300 | data/bbcsport/football/076.txt | total=386 | unique=212
+Document 301 | data/bbcsport/football/077.txt | total=140 | unique=99
+Document 302 | data/bbcsport/football/078.txt | total=347 | unique=166
+Document 303 | data/bbcsport/football/079.txt | total=154 | unique=103
+Document 304 | data/bbcsport/football/080.txt | total=168 | unique=107
+Document 305 | data/bbcsport/football/081.txt | total=136 | unique=98
+Document 306 | data/bbcsport/football/082.txt | total=322 | unique=176
+Document 307 | data/bbcsport/football/083.txt | total=268 | unique=160
+Document 308 | data/bbcsport/football/084.txt | total=252 | unique=155
+Document 309 | data/bbcsport/football/085.txt | total=650 | unique=313
+Document 310 | data/bbcsport/football/086.txt | total=658 | unique=350
+Document 311 | data/bbcsport/football/087.txt | total=524 | unique=266
+Document 312 | data/bbcsport/football/088.txt | total=524 | unique=266
+Document 313 | data/bbcsport/football/089.txt | total=309 | unique=165
+Document 314 | data/bbcsport/football/090.txt | total=217 | unique=122
+Document 315 | data/bbcsport/football/091.txt | total=242 | unique=146
+Document 316 | data/bbcsport/football/092.txt | total=300 | unique=171
+Document 317 | data/bbcsport/football/093.txt | total=202 | unique=131
+Document 318 | data/bbcsport/football/094.txt | total=326 | unique=204
+Document 319 | data/bbcsport/football/095.txt | total=304 | unique=152
+Document 320 | data/bbcsport/football/096.txt | total=273 | unique=135
+Document 321 | data/bbcsport/football/097.txt | total=124 | unique=71
+Document 322 | data/bbcsport/football/098.txt | total=424 | unique=219
+Document 323 | data/bbcsport/football/099.txt | total=243 | unique=145
+Document 324 | data/bbcsport/football/100.txt | total=155 | unique=84
+Document 325 | data/bbcsport/football/101.txt | total=427 | unique=197
+Document 326 | data/bbcsport/football/102.txt | total=299 | unique=169
+Document 327 | data/bbcsport/football/103.txt | total=333 | unique=190
+Document 328 | data/bbcsport/football/104.txt | total=231 | unique=150
+Document 329 | data/bbcsport/football/105.txt | total=459 | unique=233
+Document 330 | data/bbcsport/football/106.txt | total=282 | unique=174
+Document 331 | data/bbcsport/football/107.txt | total=288 | unique=165
+Document 332 | data/bbcsport/football/108.txt | total=199 | unique=133
+Document 333 | data/bbcsport/football/109.txt | total=126 | unique=84
+Document 334 | data/bbcsport/football/110.txt | total=223 | unique=134
+Document 335 | data/bbcsport/football/111.txt | total=349 | unique=188
+Document 336 | data/bbcsport/football/112.txt | total=267 | unique=150
+Document 337 | data/bbcsport/football/113.txt | total=408 | unique=213
+Document 338 | data/bbcsport/football/114.txt | total=434 | unique=209
+Document 339 | data/bbcsport/football/115.txt | total=342 | unique=177
+Document 340 | data/bbcsport/football/116.txt | total=591 | unique=318
+Document 341 | data/bbcsport/football/117.txt | total=356 | unique=185
+Document 342 | data/bbcsport/football/118.txt | total=424 | unique=227
+Document 343 | data/bbcsport/football/119.txt | total=198 | unique=128
+Document 344 | data/bbcsport/football/120.txt | total=132 | unique=99
+Document 345 | data/bbcsport/football/121.txt | total=275 | unique=158
+Document 346 | data/bbcsport/football/122.txt | total=601 | unique=322
+Document 347 | data/bbcsport/football/123.txt | total=347 | unique=198
+Document 348 | data/bbcsport/football/124.txt | total=840 | unique=369
+Document 349 | data/bbcsport/football/125.txt | total=292 | unique=150
+Document 350 | data/bbcsport/football/126.txt | total=142 | unique=94
+Document 351 | data/bbcsport/football/127.txt | total=218 | unique=123
+Document 352 | data/bbcsport/football/128.txt | total=407 | unique=194
+Document 353 | data/bbcsport/football/129.txt | total=415 | unique=198
+Document 354 | data/bbcsport/football/130.txt | total=151 | unique=115
+Document 355 | data/bbcsport/football/131.txt | total=128 | unique=98
+Document 356 | data/bbcsport/football/132.txt | total=246 | unique=137
+Document 357 | data/bbcsport/football/133.txt | total=568 | unique=265
+Document 358 | data/bbcsport/football/134.txt | total=408 | unique=197
+Document 359 | data/bbcsport/football/135.txt | total=153 | unique=111
+Document 360 | data/bbcsport/football/136.txt | total=195 | unique=108
+Document 361 | data/bbcsport/football/137.txt | total=443 | unique=216
+Document 362 | data/bbcsport/football/138.txt | total=457 | unique=227
+Document 363 | data/bbcsport/football/139.txt | total=347 | unique=186
+Document 364 | data/bbcsport/football/140.txt | total=211 | unique=122
+Document 365 | data/bbcsport/football/141.txt | total=799 | unique=345
+Document 366 | data/bbcsport/football/142.txt | total=326 | unique=170
+Document 367 | data/bbcsport/football/143.txt | total=189 | unique=130
+Document 368 | data/bbcsport/football/144.txt | total=228 | unique=142
+Document 369 | data/bbcsport/football/145.txt | total=149 | unique=97
+Document 370 | data/bbcsport/football/146.txt | total=538 | unique=289
+Document 371 | data/bbcsport/football/147.txt | total=200 | unique=127
+Document 372 | data/bbcsport/football/148.txt | total=250 | unique=152
+Document 373 | data/bbcsport/football/149.txt | total=443 | unique=219
+Document 374 | data/bbcsport/football/150.txt | total=257 | unique=147
+Document 375 | data/bbcsport/football/151.txt | total=313 | unique=197
+Document 376 | data/bbcsport/football/152.txt | total=564 | unique=304
+Document 377 | data/bbcsport/football/153.txt | total=312 | unique=166
+Document 378 | data/bbcsport/football/154.txt | total=390 | unique=188
+Document 379 | data/bbcsport/football/155.txt | total=129 | unique=96
+Document 380 | data/bbcsport/football/156.txt | total=342 | unique=202
+Document 381 | data/bbcsport/football/157.txt | total=617 | unique=303
+Document 382 | data/bbcsport/football/158.txt | total=195 | unique=122
+Document 383 | data/bbcsport/football/159.txt | total=336 | unique=186
+Document 384 | data/bbcsport/football/160.txt | total=461 | unique=209
+Document 385 | data/bbcsport/football/161.txt | total=195 | unique=122
+Document 386 | data/bbcsport/football/162.txt | total=137 | unique=104
+Document 387 | data/bbcsport/football/163.txt | total=262 | unique=166
+Document 388 | data/bbcsport/football/164.txt | total=262 | unique=166
+Document 389 | data/bbcsport/football/165.txt | total=196 | unique=122
+Document 390 | data/bbcsport/football/166.txt | total=509 | unique=227
+Document 391 | data/bbcsport/football/167.txt | total=155 | unique=100
+Document 392 | data/bbcsport/football/168.txt | total=137 | unique=105
+Document 393 | data/bbcsport/football/169.txt | total=184 | unique=122
+Document 394 | data/bbcsport/football/170.txt | total=382 | unique=203
+Document 395 | data/bbcsport/football/171.txt | total=228 | unique=151
+Document 396 | data/bbcsport/football/172.txt | total=156 | unique=106
+Document 397 | data/bbcsport/football/173.txt | total=352 | unique=177
+Document 398 | data/bbcsport/football/174.txt | total=610 | unique=305
+Document 399 | data/bbcsport/football/175.txt | total=448 | unique=247
+Document 400 | data/bbcsport/football/176.txt | total=258 | unique=163
+Document 401 | data/bbcsport/football/177.txt | total=168 | unique=104
+Document 402 | data/bbcsport/football/178.txt | total=270 | unique=146
+Document 403 | data/bbcsport/football/179.txt | total=293 | unique=173
+Document 404 | data/bbcsport/football/180.txt | total=399 | unique=193
+Document 405 | data/bbcsport/football/181.txt | total=255 | unique=150
+Document 406 | data/bbcsport/football/182.txt | total=306 | unique=168
+Document 407 | data/bbcsport/football/183.txt | total=212 | unique=138
+Document 408 | data/bbcsport/football/184.txt | total=438 | unique=250
+Document 409 | data/bbcsport/football/185.txt | total=133 | unique=93
+Document 410 | data/bbcsport/football/186.txt | total=197 | unique=121
+Document 411 | data/bbcsport/football/187.txt | total=269 | unique=153
+Document 412 | data/bbcsport/football/188.txt | total=171 | unique=118
+Document 413 | data/bbcsport/football/189.txt | total=517 | unique=228
+Document 414 | data/bbcsport/football/190.txt | total=153 | unique=104
+Document 415 | data/bbcsport/football/191.txt | total=307 | unique=164
+Document 416 | data/bbcsport/football/192.txt | total=354 | unique=188
+Document 417 | data/bbcsport/football/193.txt | total=166 | unique=107
+Document 418 | data/bbcsport/football/194.txt | total=259 | unique=166
+Document 419 | data/bbcsport/football/195.txt | total=138 | unique=98
+Document 420 | data/bbcsport/football/196.txt | total=337 | unique=177
+Document 421 | data/bbcsport/football/197.txt | total=225 | unique=129
+Document 422 | data/bbcsport/football/198.txt | total=908 | unique=364
+Document 423 | data/bbcsport/football/199.txt | total=501 | unique=234
+Document 424 | data/bbcsport/football/200.txt | total=331 | unique=160
+Document 425 | data/bbcsport/football/201.txt | total=536 | unique=287
+Document 426 | data/bbcsport/football/202.txt | total=822 | unique=346
+Document 427 | data/bbcsport/football/203.txt | total=401 | unique=206
+Document 428 | data/bbcsport/football/204.txt | total=243 | unique=146
+Document 429 | data/bbcsport/football/205.txt | total=608 | unique=258
+Document 430 | data/bbcsport/football/206.txt | total=312 | unique=172
+Document 431 | data/bbcsport/football/207.txt | total=888 | unique=424
+Document 432 | data/bbcsport/football/208.txt | total=246 | unique=147
+Document 433 | data/bbcsport/football/209.txt | total=665 | unique=294
+Document 434 | data/bbcsport/football/210.txt | total=440 | unique=212
+Document 435 | data/bbcsport/football/211.txt | total=601 | unique=274
+Document 436 | data/bbcsport/football/212.txt | total=709 | unique=318
+Document 437 | data/bbcsport/football/213.txt | total=669 | unique=294
+Document 438 | data/bbcsport/football/214.txt | total=334 | unique=190
+Document 439 | data/bbcsport/football/215.txt | total=581 | unique=293
+Document 440 | data/bbcsport/football/216.txt | total=555 | unique=261
+Document 441 | data/bbcsport/football/217.txt | total=158 | unique=114
+Document 442 | data/bbcsport/football/218.txt | total=315 | unique=184
+Document 443 | data/bbcsport/football/219.txt | total=442 | unique=247
+Document 444 | data/bbcsport/football/220.txt | total=274 | unique=145
+Document 445 | data/bbcsport/football/221.txt | total=511 | unique=247
+Document 446 | data/bbcsport/football/222.txt | total=572 | unique=290
+Document 447 | data/bbcsport/football/223.txt | total=619 | unique=334
+Document 448 | data/bbcsport/football/224.txt | total=625 | unique=314
+Document 449 | data/bbcsport/football/225.txt | total=224 | unique=146
+Document 450 | data/bbcsport/football/226.txt | total=443 | unique=238
+Document 451 | data/bbcsport/football/227.txt | total=237 | unique=142
+Document 452 | data/bbcsport/football/228.txt | total=566 | unique=246
+Document 453 | data/bbcsport/football/229.txt | total=570 | unique=259
+Document 454 | data/bbcsport/football/230.txt | total=186 | unique=106
+Document 455 | data/bbcsport/football/231.txt | total=393 | unique=226
+Document 456 | data/bbcsport/football/232.txt | total=289 | unique=158
+Document 457 | data/bbcsport/football/233.txt | total=219 | unique=130
+Document 458 | data/bbcsport/football/234.txt | total=174 | unique=113
+Document 459 | data/bbcsport/football/235.txt | total=127 | unique=90
+Document 460 | data/bbcsport/football/236.txt | total=509 | unique=254
+Document 461 | data/bbcsport/football/237.txt | total=332 | unique=186
+Document 462 | data/bbcsport/football/238.txt | total=699 | unique=284
+Document 463 | data/bbcsport/football/239.txt | total=491 | unique=232
+Document 464 | data/bbcsport/football/240.txt | total=441 | unique=220
+Document 465 | data/bbcsport/football/241.txt | total=225 | unique=140
+Document 466 | data/bbcsport/football/242.txt | total=746 | unique=369
+Document 467 | data/bbcsport/football/243.txt | total=239 | unique=135
+Document 468 | data/bbcsport/football/244.txt | total=160 | unique=104
+Document 469 | data/bbcsport/football/245.txt | total=212 | unique=133
+Document 470 | data/bbcsport/football/246.txt | total=587 | unique=311
+Document 471 | data/bbcsport/football/247.txt | total=689 | unique=349
+Document 472 | data/bbcsport/football/248.txt | total=229 | unique=135
+Document 473 | data/bbcsport/football/249.txt | total=509 | unique=288
+Document 474 | data/bbcsport/football/250.txt | total=249 | unique=125
+Document 475 | data/bbcsport/football/251.txt | total=527 | unique=263
+Document 476 | data/bbcsport/football/252.txt | total=282 | unique=159
+Document 477 | data/bbcsport/football/253.txt | total=563 | unique=293
+Document 478 | data/bbcsport/football/254.txt | total=202 | unique=116
+Document 479 | data/bbcsport/football/255.txt | total=271 | unique=182
+Document 480 | data/bbcsport/football/256.txt | total=274 | unique=157
+Document 481 | data/bbcsport/football/257.txt | total=153 | unique=103
+Document 482 | data/bbcsport/football/258.txt | total=359 | unique=179
+Document 483 | data/bbcsport/football/259.txt | total=465 | unique=251
+Document 484 | data/bbcsport/football/260.txt | total=616 | unique=325
+Document 485 | data/bbcsport/football/261.txt | total=217 | unique=127
+Document 486 | data/bbcsport/football/262.txt | total=269 | unique=167
+Document 487 | data/bbcsport/football/263.txt | total=221 | unique=136
+Document 488 | data/bbcsport/football/264.txt | total=189 | unique=120
+Document 489 | data/bbcsport/football/265.txt | total=137 | unique=90
+Document 490 | data/bbcsport/rugby/001.txt | total=413 | unique=197
+Document 491 | data/bbcsport/rugby/002.txt | total=403 | unique=214
+Document 492 | data/bbcsport/rugby/003.txt | total=257 | unique=141
+Document 493 | data/bbcsport/rugby/004.txt | total=329 | unique=195
+Document 494 | data/bbcsport/rugby/005.txt | total=238 | unique=139
+Document 495 | data/bbcsport/rugby/006.txt | total=402 | unique=208
+Document 496 | data/bbcsport/rugby/007.txt | total=465 | unique=221
+Document 497 | data/bbcsport/rugby/008.txt | total=361 | unique=207
+Document 498 | data/bbcsport/rugby/009.txt | total=248 | unique=151
+Document 499 | data/bbcsport/rugby/010.txt | total=326 | unique=197
+Document 500 | data/bbcsport/rugby/011.txt | total=401 | unique=242
+Document 501 | data/bbcsport/rugby/012.txt | total=230 | unique=141
+Document 502 | data/bbcsport/rugby/013.txt | total=170 | unique=107
+Document 503 | data/bbcsport/rugby/014.txt | total=192 | unique=119
+Document 504 | data/bbcsport/rugby/015.txt | total=184 | unique=114
+Document 505 | data/bbcsport/rugby/016.txt | total=438 | unique=250
+Document 506 | data/bbcsport/rugby/017.txt | total=312 | unique=185
+Document 507 | data/bbcsport/rugby/018.txt | total=235 | unique=132
+Document 508 | data/bbcsport/rugby/019.txt | total=498 | unique=266
+Document 509 | data/bbcsport/rugby/020.txt | total=474 | unique=243
+Document 510 | data/bbcsport/rugby/021.txt | total=246 | unique=153
+Document 511 | data/bbcsport/rugby/022.txt | total=162 | unique=101
+Document 512 | data/bbcsport/rugby/023.txt | total=259 | unique=174
+Document 513 | data/bbcsport/rugby/024.txt | total=371 | unique=203
+Document 514 | data/bbcsport/rugby/025.txt | total=645 | unique=316
+Document 515 | data/bbcsport/rugby/026.txt | total=442 | unique=204
+Document 516 | data/bbcsport/rugby/027.txt | total=432 | unique=237
+Document 517 | data/bbcsport/rugby/028.txt | total=640 | unique=311
+Document 518 | data/bbcsport/rugby/029.txt | total=746 | unique=362
+Document 519 | data/bbcsport/rugby/030.txt | total=633 | unique=296
+Document 520 | data/bbcsport/rugby/031.txt | total=499 | unique=266
+Document 521 | data/bbcsport/rugby/032.txt | total=297 | unique=166
+Document 522 | data/bbcsport/rugby/033.txt | total=333 | unique=181
+Document 523 | data/bbcsport/rugby/034.txt | total=162 | unique=104
+Document 524 | data/bbcsport/rugby/035.txt | total=277 | unique=161
+Document 525 | data/bbcsport/rugby/036.txt | total=128 | unique=90
+Document 526 | data/bbcsport/rugby/037.txt | total=406 | unique=249
+Document 527 | data/bbcsport/rugby/038.txt | total=240 | unique=157
+Document 528 | data/bbcsport/rugby/039.txt | total=428 | unique=256
+Document 529 | data/bbcsport/rugby/040.txt | total=538 | unique=304
+Document 530 | data/bbcsport/rugby/041.txt | total=135 | unique=108
+Document 531 | data/bbcsport/rugby/042.txt | total=118 | unique=104
+Document 532 | data/bbcsport/rugby/043.txt | total=301 | unique=171
+Document 533 | data/bbcsport/rugby/044.txt | total=456 | unique=235
+Document 534 | data/bbcsport/rugby/045.txt | total=498 | unique=251
+Document 535 | data/bbcsport/rugby/046.txt | total=499 | unique=251
+Document 536 | data/bbcsport/rugby/047.txt | total=500 | unique=251
+Document 537 | data/bbcsport/rugby/048.txt | total=524 | unique=292
+Document 538 | data/bbcsport/rugby/049.txt | total=356 | unique=206
+Document 539 | data/bbcsport/rugby/050.txt | total=421 | unique=237
+Document 540 | data/bbcsport/rugby/051.txt | total=275 | unique=161
+Document 541 | data/bbcsport/rugby/052.txt | total=223 | unique=136
+Document 542 | data/bbcsport/rugby/053.txt | total=405 | unique=202
+Document 543 | data/bbcsport/rugby/054.txt | total=358 | unique=192
+Document 544 | data/bbcsport/rugby/055.txt | total=484 | unique=239
+Document 545 | data/bbcsport/rugby/056.txt | total=308 | unique=177
+Document 546 | data/bbcsport/rugby/057.txt | total=460 | unique=245
+Document 547 | data/bbcsport/rugby/058.txt | total=226 | unique=153
+Document 548 | data/bbcsport/rugby/059.txt | total=342 | unique=188
+Document 549 | data/bbcsport/rugby/060.txt | total=258 | unique=154
+Document 550 | data/bbcsport/rugby/061.txt | total=356 | unique=206
+Document 551 | data/bbcsport/rugby/062.txt | total=311 | unique=161
+Document 552 | data/bbcsport/rugby/063.txt | total=217 | unique=124
+Document 553 | data/bbcsport/rugby/064.txt | total=309 | unique=181
+Document 554 | data/bbcsport/rugby/065.txt | total=309 | unique=177
+Document 555 | data/bbcsport/rugby/066.txt | total=395 | unique=223
+Document 556 | data/bbcsport/rugby/067.txt | total=194 | unique=129
+Document 557 | data/bbcsport/rugby/068.txt | total=220 | unique=135
+Document 558 | data/bbcsport/rugby/069.txt | total=319 | unique=165
+Document 559 | data/bbcsport/rugby/070.txt | total=261 | unique=175
+Document 560 | data/bbcsport/rugby/071.txt | total=527 | unique=276
+Document 561 | data/bbcsport/rugby/072.txt | total=298 | unique=180
+Document 562 | data/bbcsport/rugby/073.txt | total=163 | unique=109
+Document 563 | data/bbcsport/rugby/074.txt | total=252 | unique=152
+Document 564 | data/bbcsport/rugby/075.txt | total=484 | unique=243
+Document 565 | data/bbcsport/rugby/076.txt | total=389 | unique=210
+Document 566 | data/bbcsport/rugby/077.txt | total=242 | unique=130
+Document 567 | data/bbcsport/rugby/078.txt | total=311 | unique=168
+Document 568 | data/bbcsport/rugby/079.txt | total=207 | unique=131
+Document 569 | data/bbcsport/rugby/080.txt | total=300 | unique=185
+Document 570 | data/bbcsport/rugby/081.txt | total=809 | unique=387
+Document 571 | data/bbcsport/rugby/082.txt | total=365 | unique=196
+Document 572 | data/bbcsport/rugby/083.txt | total=385 | unique=209
+Document 573 | data/bbcsport/rugby/084.txt | total=421 | unique=200
+Document 574 | data/bbcsport/rugby/085.txt | total=741 | unique=371
+Document 575 | data/bbcsport/rugby/086.txt | total=225 | unique=142
+Document 576 | data/bbcsport/rugby/087.txt | total=329 | unique=174
+Document 577 | data/bbcsport/rugby/088.txt | total=1730 | unique=645
+Document 578 | data/bbcsport/rugby/089.txt | total=244 | unique=157
+Document 579 | data/bbcsport/rugby/090.txt | total=446 | unique=235
+Document 580 | data/bbcsport/rugby/091.txt | total=270 | unique=142
+Document 581 | data/bbcsport/rugby/092.txt | total=764 | unique=377
+Document 582 | data/bbcsport/rugby/093.txt | total=393 | unique=253
+Document 583 | data/bbcsport/rugby/094.txt | total=682 | unique=307
+Document 584 | data/bbcsport/rugby/095.txt | total=368 | unique=243
+Document 585 | data/bbcsport/rugby/096.txt | total=400 | unique=204
+Document 586 | data/bbcsport/rugby/097.txt | total=419 | unique=216
+Document 587 | data/bbcsport/rugby/098.txt | total=245 | unique=154
+Document 588 | data/bbcsport/rugby/099.txt | total=443 | unique=257
+Document 589 | data/bbcsport/rugby/100.txt | total=548 | unique=289
+Document 590 | data/bbcsport/rugby/101.txt | total=410 | unique=245
+Document 591 | data/bbcsport/rugby/102.txt | total=516 | unique=256
+Document 592 | data/bbcsport/rugby/103.txt | total=299 | unique=160
+Document 593 | data/bbcsport/rugby/104.txt | total=516 | unique=255
+Document 594 | data/bbcsport/rugby/105.txt | total=165 | unique=112
+Document 595 | data/bbcsport/rugby/106.txt | total=226 | unique=146
+Document 596 | data/bbcsport/rugby/107.txt | total=185 | unique=117
+Document 597 | data/bbcsport/rugby/108.txt | total=561 | unique=271
+Document 598 | data/bbcsport/rugby/109.txt | total=216 | unique=121
+Document 599 | data/bbcsport/rugby/110.txt | total=443 | unique=238
+Document 600 | data/bbcsport/rugby/111.txt | total=346 | unique=196
+Document 601 | data/bbcsport/rugby/112.txt | total=406 | unique=214
+Document 602 | data/bbcsport/rugby/113.txt | total=408 | unique=214
+Document 603 | data/bbcsport/rugby/114.txt | total=289 | unique=170
+Document 604 | data/bbcsport/rugby/115.txt | total=170 | unique=112
+Document 605 | data/bbcsport/rugby/116.txt | total=345 | unique=198
+Document 606 | data/bbcsport/rugby/117.txt | total=260 | unique=143
+Document 607 | data/bbcsport/rugby/118.txt | total=262 | unique=154
+Document 608 | data/bbcsport/rugby/119.txt | total=196 | unique=137
+Document 609 | data/bbcsport/rugby/120.txt | total=192 | unique=111
+Document 610 | data/bbcsport/rugby/121.txt | total=196 | unique=131
+Document 611 | data/bbcsport/rugby/122.txt | total=677 | unique=345
+Document 612 | data/bbcsport/rugby/123.txt | total=370 | unique=204
+Document 613 | data/bbcsport/rugby/124.txt | total=457 | unique=208
+Document 614 | data/bbcsport/rugby/125.txt | total=248 | unique=147
+Document 615 | data/bbcsport/rugby/126.txt | total=332 | unique=174
+Document 616 | data/bbcsport/rugby/127.txt | total=314 | unique=177
+Document 617 | data/bbcsport/rugby/128.txt | total=647 | unique=358
+Document 618 | data/bbcsport/rugby/129.txt | total=246 | unique=145
+Document 619 | data/bbcsport/rugby/130.txt | total=609 | unique=315
+Document 620 | data/bbcsport/rugby/131.txt | total=657 | unique=344
+Document 621 | data/bbcsport/rugby/132.txt | total=771 | unique=379
+Document 622 | data/bbcsport/rugby/133.txt | total=402 | unique=207
+Document 623 | data/bbcsport/rugby/134.txt | total=482 | unique=272
+Document 624 | data/bbcsport/rugby/135.txt | total=223 | unique=136
+Document 625 | data/bbcsport/rugby/136.txt | total=392 | unique=224
+Document 626 | data/bbcsport/rugby/137.txt | total=324 | unique=188
+Document 627 | data/bbcsport/rugby/138.txt | total=264 | unique=139
+Document 628 | data/bbcsport/rugby/139.txt | total=321 | unique=198
+Document 629 | data/bbcsport/rugby/140.txt | total=588 | unique=291
+Document 630 | data/bbcsport/rugby/141.txt | total=696 | unique=332
+Document 631 | data/bbcsport/rugby/142.txt | total=425 | unique=230
+Document 632 | data/bbcsport/rugby/143.txt | total=746 | unique=363
+Document 633 | data/bbcsport/rugby/144.txt | total=235 | unique=149
+Document 634 | data/bbcsport/rugby/145.txt | total=192 | unique=128
+Document 635 | data/bbcsport/rugby/146.txt | total=236 | unique=144
+Document 636 | data/bbcsport/rugby/147.txt | total=321 | unique=187
+Document 637 | data/bbcsport/tennis/001.txt | total=351 | unique=183
+Document 638 | data/bbcsport/tennis/002.txt | total=167 | unique=115
+Document 639 | data/bbcsport/tennis/003.txt | total=446 | unique=215
+Document 640 | data/bbcsport/tennis/004.txt | total=280 | unique=160
+Document 641 | data/bbcsport/tennis/005.txt | total=357 | unique=194
+Document 642 | data/bbcsport/tennis/006.txt | total=338 | unique=202
+Document 643 | data/bbcsport/tennis/007.txt | total=225 | unique=138
+Document 644 | data/bbcsport/tennis/008.txt | total=203 | unique=132
+Document 645 | data/bbcsport/tennis/009.txt | total=229 | unique=117
+Document 646 | data/bbcsport/tennis/010.txt | total=287 | unique=180
+Document 647 | data/bbcsport/tennis/011.txt | total=285 | unique=168
+Document 648 | data/bbcsport/tennis/012.txt | total=257 | unique=148
+Document 649 | data/bbcsport/tennis/013.txt | total=358 | unique=193
+Document 650 | data/bbcsport/tennis/014.txt | total=198 | unique=128
+Document 651 | data/bbcsport/tennis/015.txt | total=310 | unique=187
+Document 652 | data/bbcsport/tennis/016.txt | total=287 | unique=180
+Document 653 | data/bbcsport/tennis/017.txt | total=271 | unique=154
+Document 654 | data/bbcsport/tennis/018.txt | total=257 | unique=148
+Document 655 | data/bbcsport/tennis/019.txt | total=250 | unique=158
+Document 656 | data/bbcsport/tennis/020.txt | total=183 | unique=120
+Document 657 | data/bbcsport/tennis/021.txt | total=167 | unique=104
+Document 658 | data/bbcsport/tennis/022.txt | total=170 | unique=118
+Document 659 | data/bbcsport/tennis/023.txt | total=156 | unique=103
+Document 660 | data/bbcsport/tennis/024.txt | total=162 | unique=100
+Document 661 | data/bbcsport/tennis/025.txt | total=305 | unique=161
+Document 662 | data/bbcsport/tennis/026.txt | total=526 | unique=270
+Document 663 | data/bbcsport/tennis/027.txt | total=324 | unique=173
+Document 664 | data/bbcsport/tennis/028.txt | total=421 | unique=210
+Document 665 | data/bbcsport/tennis/029.txt | total=505 | unique=269
+Document 666 | data/bbcsport/tennis/030.txt | total=319 | unique=171
+Document 667 | data/bbcsport/tennis/031.txt | total=215 | unique=140
+Document 668 | data/bbcsport/tennis/032.txt | total=172 | unique=119
+Document 669 | data/bbcsport/tennis/033.txt | total=170 | unique=112
+Document 670 | data/bbcsport/tennis/034.txt | total=150 | unique=110
+Document 671 | data/bbcsport/tennis/035.txt | total=287 | unique=162
+Document 672 | data/bbcsport/tennis/036.txt | total=161 | unique=110
+Document 673 | data/bbcsport/tennis/037.txt | total=134 | unique=92
+Document 674 | data/bbcsport/tennis/038.txt | total=247 | unique=142
+Document 675 | data/bbcsport/tennis/039.txt | total=195 | unique=125
+Document 676 | data/bbcsport/tennis/040.txt | total=188 | unique=120
+Document 677 | data/bbcsport/tennis/041.txt | total=314 | unique=182
+Document 678 | data/bbcsport/tennis/042.txt | total=208 | unique=127
+Document 679 | data/bbcsport/tennis/043.txt | total=173 | unique=113
+Document 680 | data/bbcsport/tennis/044.txt | total=443 | unique=215
+Document 681 | data/bbcsport/tennis/045.txt | total=339 | unique=185
+Document 682 | data/bbcsport/tennis/046.txt | total=449 | unique=240
+Document 683 | data/bbcsport/tennis/047.txt | total=135 | unique=91
+Document 684 | data/bbcsport/tennis/048.txt | total=421 | unique=217
+Document 685 | data/bbcsport/tennis/049.txt | total=466 | unique=238
+Document 686 | data/bbcsport/tennis/050.txt | total=466 | unique=238
+Document 687 | data/bbcsport/tennis/051.txt | total=136 | unique=90
+Document 688 | data/bbcsport/tennis/052.txt | total=368 | unique=200
+Document 689 | data/bbcsport/tennis/053.txt | total=423 | unique=247
+Document 690 | data/bbcsport/tennis/054.txt | total=410 | unique=231
+Document 691 | data/bbcsport/tennis/055.txt | total=245 | unique=140
+Document 692 | data/bbcsport/tennis/056.txt | total=873 | unique=419
+Document 693 | data/bbcsport/tennis/057.txt | total=386 | unique=215
+Document 694 | data/bbcsport/tennis/058.txt | total=236 | unique=135
+Document 695 | data/bbcsport/tennis/059.txt | total=236 | unique=134
+Document 696 | data/bbcsport/tennis/060.txt | total=527 | unique=264
+Document 697 | data/bbcsport/tennis/061.txt | total=300 | unique=161
+Document 698 | data/bbcsport/tennis/062.txt | total=181 | unique=109
+Document 699 | data/bbcsport/tennis/063.txt | total=371 | unique=204
+Document 700 | data/bbcsport/tennis/064.txt | total=180 | unique=117
+Document 701 | data/bbcsport/tennis/065.txt | total=142 | unique=92
+Document 702 | data/bbcsport/tennis/066.txt | total=439 | unique=231
+Document 703 | data/bbcsport/tennis/067.txt | total=218 | unique=117
+Document 704 | data/bbcsport/tennis/068.txt | total=393 | unique=195
+Document 705 | data/bbcsport/tennis/069.txt | total=442 | unique=186
+Document 706 | data/bbcsport/tennis/070.txt | total=443 | unique=188
+Document 707 | data/bbcsport/tennis/071.txt | total=1432 | unique=436
+Document 708 | data/bbcsport/tennis/072.txt | total=256 | unique=140
+Document 709 | data/bbcsport/tennis/073.txt | total=636 | unique=287
+Document 710 | data/bbcsport/tennis/074.txt | total=192 | unique=127
+Document 711 | data/bbcsport/tennis/075.txt | total=703 | unique=340
+Document 712 | data/bbcsport/tennis/076.txt | total=280 | unique=168
+Document 713 | data/bbcsport/tennis/077.txt | total=261 | unique=154
+Document 714 | data/bbcsport/tennis/078.txt | total=135 | unique=93
+Document 715 | data/bbcsport/tennis/079.txt | total=205 | unique=119
+Document 716 | data/bbcsport/tennis/080.txt | total=429 | unique=220
+Document 717 | data/bbcsport/tennis/081.txt | total=139 | unique=95
+Document 718 | data/bbcsport/tennis/082.txt | total=339 | unique=181
+Document 719 | data/bbcsport/tennis/083.txt | total=310 | unique=146
+Document 720 | data/bbcsport/tennis/084.txt | total=144 | unique=91
+Document 721 | data/bbcsport/tennis/085.txt | total=150 | unique=97
+Document 722 | data/bbcsport/tennis/086.txt | total=139 | unique=104
+Document 723 | data/bbcsport/tennis/087.txt | total=259 | unique=170
+Document 724 | data/bbcsport/tennis/088.txt | total=143 | unique=100
+Document 725 | data/bbcsport/tennis/089.txt | total=228 | unique=138
+Document 726 | data/bbcsport/tennis/090.txt | total=331 | unique=180
+Document 727 | data/bbcsport/tennis/091.txt | total=236 | unique=138
+Document 728 | data/bbcsport/tennis/092.txt | total=181 | unique=120
+Document 729 | data/bbcsport/tennis/093.txt | total=259 | unique=158
+Document 730 | data/bbcsport/tennis/094.txt | total=195 | unique=128
+Document 731 | data/bbcsport/tennis/095.txt | total=246 | unique=148
+Document 732 | data/bbcsport/tennis/096.txt | total=240 | unique=144
+Document 733 | data/bbcsport/tennis/097.txt | total=178 | unique=109
+Document 734 | data/bbcsport/tennis/098.txt | total=194 | unique=118
+Document 735 | data/bbcsport/tennis/099.txt | total=272 | unique=156
+Document 736 | data/bbcsport/tennis/100.txt | total=261 | unique=135
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Saved summary.csv and documents.csv.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Index saved.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Goodbye.
+
+================================================================
+BBCSport：重启程序、读取已保存索引、再次查询
+================================================================
+Document Search Engine
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Snapshot path (Enter = index.snapshot): Index restored; original documents were not read.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Query: TOP K: Top 5 of 62 matches:
+Distinct query terms: 2
+Term tennis | matching documents=45 | total occurrences=77
+Term wimbledon | matching documents=29 | total occurrences=46
+1. Document 709 | score=9 | matched query terms=2 | data/bbcsport/tennis/073.txt
+   tennis: 8
+   wimbledon: 1
+   Document total terms=636 | unique terms=287
+2. Document 711 | score=7 | matched query terms=2 | data/bbcsport/tennis/075.txt
+   tennis: 1
+   wimbledon: 6
+   Document total terms=703 | unique terms=340
+3. Document 648 | score=6 | matched query terms=2 | data/bbcsport/tennis/012.txt
+   tennis: 2
+   wimbledon: 4
+   Document total terms=257 | unique terms=148
+4. Document 654 | score=6 | matched query terms=2 | data/bbcsport/tennis/018.txt
+   tennis: 2
+   wimbledon: 4
+   Document total terms=257 | unique terms=148
+5. Document 663 | score=5 | matched query terms=2 | data/bbcsport/tennis/027.txt
+   tennis: 4
+   wimbledon: 1
+   Document total terms=324 | unique terms=173
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Listed=737 | documents=737 | tokens=260080 | unique=13325 | postings=140871
+Document 0 | data/bbcsport/athletics/001.txt | total=221 | unique=141
+Document 1 | data/bbcsport/athletics/002.txt | total=156 | unique=107
+Document 2 | data/bbcsport/athletics/003.txt | total=396 | unique=209
+Document 3 | data/bbcsport/athletics/004.txt | total=196 | unique=125
+Document 4 | data/bbcsport/athletics/005.txt | total=184 | unique=122
+Document 5 | data/bbcsport/athletics/006.txt | total=153 | unique=106
+Document 6 | data/bbcsport/athletics/007.txt | total=133 | unique=100
+Document 7 | data/bbcsport/athletics/008.txt | total=238 | unique=134
+Document 8 | data/bbcsport/athletics/009.txt | total=415 | unique=240
+Document 9 | data/bbcsport/athletics/010.txt | total=260 | unique=139
+Document 10 | data/bbcsport/athletics/011.txt | total=197 | unique=119
+Document 11 | data/bbcsport/athletics/012.txt | total=232 | unique=142
+Document 12 | data/bbcsport/athletics/013.txt | total=326 | unique=177
+Document 13 | data/bbcsport/athletics/014.txt | total=500 | unique=282
+Document 14 | data/bbcsport/athletics/015.txt | total=148 | unique=101
+Document 15 | data/bbcsport/athletics/016.txt | total=265 | unique=157
+Document 16 | data/bbcsport/athletics/017.txt | total=259 | unique=148
+Document 17 | data/bbcsport/athletics/018.txt | total=258 | unique=161
+Document 18 | data/bbcsport/athletics/019.txt | total=143 | unique=98
+Document 19 | data/bbcsport/athletics/020.txt | total=232 | unique=142
+Document 20 | data/bbcsport/athletics/021.txt | total=272 | unique=159
+Document 21 | data/bbcsport/athletics/022.txt | total=231 | unique=143
+Document 22 | data/bbcsport/athletics/023.txt | total=414 | unique=218
+Document 23 | data/bbcsport/athletics/024.txt | total=171 | unique=120
+Document 24 | data/bbcsport/athletics/025.txt | total=300 | unique=156
+Document 25 | data/bbcsport/athletics/026.txt | total=165 | unique=102
+Document 26 | data/bbcsport/athletics/027.txt | total=172 | unique=105
+Document 27 | data/bbcsport/athletics/028.txt | total=338 | unique=180
+Document 28 | data/bbcsport/athletics/029.txt | total=143 | unique=100
+Document 29 | data/bbcsport/athletics/030.txt | total=758 | unique=389
+Document 30 | data/bbcsport/athletics/031.txt | total=153 | unique=110
+Document 31 | data/bbcsport/athletics/032.txt | total=212 | unique=132
+Document 32 | data/bbcsport/athletics/033.txt | total=259 | unique=151
+Document 33 | data/bbcsport/athletics/034.txt | total=966 | unique=422
+Document 34 | data/bbcsport/athletics/035.txt | total=314 | unique=187
+Document 35 | data/bbcsport/athletics/036.txt | total=224 | unique=143
+Document 36 | data/bbcsport/athletics/037.txt | total=285 | unique=165
+Document 37 | data/bbcsport/athletics/038.txt | total=407 | unique=184
+Document 38 | data/bbcsport/athletics/039.txt | total=174 | unique=107
+Document 39 | data/bbcsport/athletics/040.txt | total=757 | unique=354
+Document 40 | data/bbcsport/athletics/041.txt | total=229 | unique=126
+Document 41 | data/bbcsport/athletics/042.txt | total=233 | unique=138
+Document 42 | data/bbcsport/athletics/043.txt | total=507 | unique=276
+Document 43 | data/bbcsport/athletics/044.txt | total=287 | unique=163
+Document 44 | data/bbcsport/athletics/045.txt | total=309 | unique=181
+Document 45 | data/bbcsport/athletics/046.txt | total=199 | unique=135
+Document 46 | data/bbcsport/athletics/047.txt | total=292 | unique=169
+Document 47 | data/bbcsport/athletics/048.txt | total=423 | unique=223
+Document 48 | data/bbcsport/athletics/049.txt | total=470 | unique=245
+Document 49 | data/bbcsport/athletics/050.txt | total=266 | unique=152
+Document 50 | data/bbcsport/athletics/051.txt | total=279 | unique=159
+Document 51 | data/bbcsport/athletics/052.txt | total=146 | unique=104
+Document 52 | data/bbcsport/athletics/053.txt | total=165 | unique=106
+Document 53 | data/bbcsport/athletics/054.txt | total=303 | unique=174
+Document 54 | data/bbcsport/athletics/055.txt | total=264 | unique=159
+Document 55 | data/bbcsport/athletics/056.txt | total=144 | unique=96
+Document 56 | data/bbcsport/athletics/057.txt | total=794 | unique=366
+Document 57 | data/bbcsport/athletics/058.txt | total=939 | unique=395
+Document 58 | data/bbcsport/athletics/059.txt | total=696 | unique=320
+Document 59 | data/bbcsport/athletics/060.txt | total=419 | unique=236
+Document 60 | data/bbcsport/athletics/061.txt | total=716 | unique=316
+Document 61 | data/bbcsport/athletics/062.txt | total=243 | unique=146
+Document 62 | data/bbcsport/athletics/063.txt | total=287 | unique=165
+Document 63 | data/bbcsport/athletics/064.txt | total=214 | unique=142
+Document 64 | data/bbcsport/athletics/065.txt | total=289 | unique=165
+Document 65 | data/bbcsport/athletics/066.txt | total=827 | unique=396
+Document 66 | data/bbcsport/athletics/067.txt | total=187 | unique=119
+Document 67 | data/bbcsport/athletics/068.txt | total=661 | unique=327
+Document 68 | data/bbcsport/athletics/069.txt | total=869 | unique=410
+Document 69 | data/bbcsport/athletics/070.txt | total=711 | unique=336
+Document 70 | data/bbcsport/athletics/071.txt | total=207 | unique=131
+Document 71 | data/bbcsport/athletics/072.txt | total=587 | unique=286
+Document 72 | data/bbcsport/athletics/073.txt | total=189 | unique=116
+Document 73 | data/bbcsport/athletics/074.txt | total=139 | unique=92
+Document 74 | data/bbcsport/athletics/075.txt | total=549 | unique=262
+Document 75 | data/bbcsport/athletics/076.txt | total=232 | unique=144
+Document 76 | data/bbcsport/athletics/077.txt | total=133 | unique=94
+Document 77 | data/bbcsport/athletics/078.txt | total=179 | unique=120
+Document 78 | data/bbcsport/athletics/079.txt | total=243 | unique=143
+Document 79 | data/bbcsport/athletics/080.txt | total=224 | unique=127
+Document 80 | data/bbcsport/athletics/081.txt | total=343 | unique=193
+Document 81 | data/bbcsport/athletics/082.txt | total=395 | unique=199
+Document 82 | data/bbcsport/athletics/083.txt | total=130 | unique=95
+Document 83 | data/bbcsport/athletics/084.txt | total=146 | unique=104
+Document 84 | data/bbcsport/athletics/085.txt | total=141 | unique=110
+Document 85 | data/bbcsport/athletics/086.txt | total=185 | unique=116
+Document 86 | data/bbcsport/athletics/087.txt | total=198 | unique=120
+Document 87 | data/bbcsport/athletics/088.txt | total=471 | unique=245
+Document 88 | data/bbcsport/athletics/089.txt | total=297 | unique=165
+Document 89 | data/bbcsport/athletics/090.txt | total=354 | unique=208
+Document 90 | data/bbcsport/athletics/091.txt | total=305 | unique=197
+Document 91 | data/bbcsport/athletics/092.txt | total=150 | unique=102
+Document 92 | data/bbcsport/athletics/093.txt | total=795 | unique=357
+Document 93 | data/bbcsport/athletics/094.txt | total=230 | unique=141
+Document 94 | data/bbcsport/athletics/095.txt | total=170 | unique=109
+Document 95 | data/bbcsport/athletics/096.txt | total=178 | unique=106
+Document 96 | data/bbcsport/athletics/097.txt | total=407 | unique=209
+Document 97 | data/bbcsport/athletics/098.txt | total=200 | unique=124
+Document 98 | data/bbcsport/athletics/099.txt | total=316 | unique=161
+Document 99 | data/bbcsport/athletics/100.txt | total=253 | unique=129
+Document 100 | data/bbcsport/athletics/101.txt | total=171 | unique=111
+Document 101 | data/bbcsport/cricket/001.txt | total=566 | unique=281
+Document 102 | data/bbcsport/cricket/002.txt | total=830 | unique=304
+Document 103 | data/bbcsport/cricket/003.txt | total=447 | unique=252
+Document 104 | data/bbcsport/cricket/004.txt | total=413 | unique=246
+Document 105 | data/bbcsport/cricket/005.txt | total=236 | unique=151
+Document 106 | data/bbcsport/cricket/006.txt | total=150 | unique=105
+Document 107 | data/bbcsport/cricket/007.txt | total=341 | unique=205
+Document 108 | data/bbcsport/cricket/008.txt | total=350 | unique=191
+Document 109 | data/bbcsport/cricket/009.txt | total=420 | unique=220
+Document 110 | data/bbcsport/cricket/010.txt | total=256 | unique=170
+Document 111 | data/bbcsport/cricket/011.txt | total=191 | unique=127
+Document 112 | data/bbcsport/cricket/012.txt | total=389 | unique=204
+Document 113 | data/bbcsport/cricket/013.txt | total=655 | unique=338
+Document 114 | data/bbcsport/cricket/014.txt | total=281 | unique=184
+Document 115 | data/bbcsport/cricket/015.txt | total=379 | unique=215
+Document 116 | data/bbcsport/cricket/016.txt | total=335 | unique=184
+Document 117 | data/bbcsport/cricket/017.txt | total=185 | unique=129
+Document 118 | data/bbcsport/cricket/018.txt | total=234 | unique=142
+Document 119 | data/bbcsport/cricket/019.txt | total=434 | unique=240
+Document 120 | data/bbcsport/cricket/020.txt | total=311 | unique=172
+Document 121 | data/bbcsport/cricket/021.txt | total=185 | unique=129
+Document 122 | data/bbcsport/cricket/022.txt | total=335 | unique=200
+Document 123 | data/bbcsport/cricket/023.txt | total=465 | unique=249
+Document 124 | data/bbcsport/cricket/024.txt | total=529 | unique=276
+Document 125 | data/bbcsport/cricket/025.txt | total=235 | unique=149
+Document 126 | data/bbcsport/cricket/026.txt | total=534 | unique=319
+Document 127 | data/bbcsport/cricket/027.txt | total=385 | unique=229
+Document 128 | data/bbcsport/cricket/028.txt | total=413 | unique=242
+Document 129 | data/bbcsport/cricket/029.txt | total=464 | unique=250
+Document 130 | data/bbcsport/cricket/030.txt | total=662 | unique=335
+Document 131 | data/bbcsport/cricket/031.txt | total=233 | unique=158
+Document 132 | data/bbcsport/cricket/032.txt | total=529 | unique=276
+Document 133 | data/bbcsport/cricket/033.txt | total=235 | unique=149
+Document 134 | data/bbcsport/cricket/034.txt | total=380 | unique=228
+Document 135 | data/bbcsport/cricket/035.txt | total=333 | unique=190
+Document 136 | data/bbcsport/cricket/036.txt | total=377 | unique=212
+Document 137 | data/bbcsport/cricket/037.txt | total=385 | unique=211
+Document 138 | data/bbcsport/cricket/038.txt | total=414 | unique=228
+Document 139 | data/bbcsport/cricket/039.txt | total=185 | unique=114
+Document 140 | data/bbcsport/cricket/040.txt | total=337 | unique=205
+Document 141 | data/bbcsport/cricket/041.txt | total=553 | unique=310
+Document 142 | data/bbcsport/cricket/042.txt | total=350 | unique=212
+Document 143 | data/bbcsport/cricket/043.txt | total=384 | unique=240
+Document 144 | data/bbcsport/cricket/044.txt | total=519 | unique=279
+Document 145 | data/bbcsport/cricket/045.txt | total=623 | unique=302
+Document 146 | data/bbcsport/cricket/046.txt | total=477 | unique=250
+Document 147 | data/bbcsport/cricket/047.txt | total=439 | unique=238
+Document 148 | data/bbcsport/cricket/048.txt | total=541 | unique=265
+Document 149 | data/bbcsport/cricket/049.txt | total=357 | unique=211
+Document 150 | data/bbcsport/cricket/050.txt | total=516 | unique=296
+Document 151 | data/bbcsport/cricket/051.txt | total=567 | unique=294
+Document 152 | data/bbcsport/cricket/052.txt | total=181 | unique=130
+Document 153 | data/bbcsport/cricket/053.txt | total=182 | unique=130
+Document 154 | data/bbcsport/cricket/054.txt | total=209 | unique=158
+Document 155 | data/bbcsport/cricket/055.txt | total=167 | unique=111
+Document 156 | data/bbcsport/cricket/056.txt | total=615 | unique=320
+Document 157 | data/bbcsport/cricket/057.txt | total=275 | unique=169
+Document 158 | data/bbcsport/cricket/058.txt | total=287 | unique=167
+Document 159 | data/bbcsport/cricket/059.txt | total=480 | unique=281
+Document 160 | data/bbcsport/cricket/060.txt | total=344 | unique=213
+Document 161 | data/bbcsport/cricket/061.txt | total=344 | unique=213
+Document 162 | data/bbcsport/cricket/062.txt | total=129 | unique=90
+Document 163 | data/bbcsport/cricket/063.txt | total=551 | unique=286
+Document 164 | data/bbcsport/cricket/064.txt | total=356 | unique=211
+Document 165 | data/bbcsport/cricket/065.txt | total=207 | unique=145
+Document 166 | data/bbcsport/cricket/066.txt | total=360 | unique=207
+Document 167 | data/bbcsport/cricket/067.txt | total=445 | unique=253
+Document 168 | data/bbcsport/cricket/068.txt | total=741 | unique=353
+Document 169 | data/bbcsport/cricket/069.txt | total=542 | unique=270
+Document 170 | data/bbcsport/cricket/070.txt | total=436 | unique=252
+Document 171 | data/bbcsport/cricket/071.txt | total=552 | unique=301
+Document 172 | data/bbcsport/cricket/072.txt | total=166 | unique=117
+Document 173 | data/bbcsport/cricket/073.txt | total=524 | unique=283
+Document 174 | data/bbcsport/cricket/074.txt | total=462 | unique=252
+Document 175 | data/bbcsport/cricket/075.txt | total=698 | unique=360
+Document 176 | data/bbcsport/cricket/076.txt | total=332 | unique=181
+Document 177 | data/bbcsport/cricket/077.txt | total=517 | unique=257
+Document 178 | data/bbcsport/cricket/078.txt | total=171 | unique=113
+Document 179 | data/bbcsport/cricket/079.txt | total=263 | unique=159
+Document 180 | data/bbcsport/cricket/080.txt | total=1713 | unique=548
+Document 181 | data/bbcsport/cricket/081.txt | total=637 | unique=315
+Document 182 | data/bbcsport/cricket/082.txt | total=381 | unique=208
+Document 183 | data/bbcsport/cricket/083.txt | total=581 | unique=309
+Document 184 | data/bbcsport/cricket/084.txt | total=583 | unique=297
+Document 185 | data/bbcsport/cricket/085.txt | total=370 | unique=193
+Document 186 | data/bbcsport/cricket/086.txt | total=473 | unique=263
+Document 187 | data/bbcsport/cricket/087.txt | total=385 | unique=223
+Document 188 | data/bbcsport/cricket/088.txt | total=386 | unique=223
+Document 189 | data/bbcsport/cricket/089.txt | total=539 | unique=280
+Document 190 | data/bbcsport/cricket/090.txt | total=509 | unique=267
+Document 191 | data/bbcsport/cricket/091.txt | total=188 | unique=129
+Document 192 | data/bbcsport/cricket/092.txt | total=291 | unique=179
+Document 193 | data/bbcsport/cricket/093.txt | total=506 | unique=289
+Document 194 | data/bbcsport/cricket/094.txt | total=134 | unique=89
+Document 195 | data/bbcsport/cricket/095.txt | total=298 | unique=161
+Document 196 | data/bbcsport/cricket/096.txt | total=754 | unique=340
+Document 197 | data/bbcsport/cricket/097.txt | total=196 | unique=123
+Document 198 | data/bbcsport/cricket/098.txt | total=417 | unique=217
+Document 199 | data/bbcsport/cricket/099.txt | total=268 | unique=164
+Document 200 | data/bbcsport/cricket/100.txt | total=425 | unique=224
+Document 201 | data/bbcsport/cricket/101.txt | total=194 | unique=123
+Document 202 | data/bbcsport/cricket/102.txt | total=275 | unique=179
+Document 203 | data/bbcsport/cricket/103.txt | total=224 | unique=140
+Document 204 | data/bbcsport/cricket/104.txt | total=106 | unique=79
+Document 205 | data/bbcsport/cricket/105.txt | total=198 | unique=141
+Document 206 | data/bbcsport/cricket/106.txt | total=403 | unique=222
+Document 207 | data/bbcsport/cricket/107.txt | total=372 | unique=222
+Document 208 | data/bbcsport/cricket/108.txt | total=511 | unique=245
+Document 209 | data/bbcsport/cricket/109.txt | total=323 | unique=199
+Document 210 | data/bbcsport/cricket/110.txt | total=586 | unique=302
+Document 211 | data/bbcsport/cricket/111.txt | total=208 | unique=147
+Document 212 | data/bbcsport/cricket/112.txt | total=206 | unique=121
+Document 213 | data/bbcsport/cricket/113.txt | total=449 | unique=243
+Document 214 | data/bbcsport/cricket/114.txt | total=552 | unique=313
+Document 215 | data/bbcsport/cricket/115.txt | total=432 | unique=245
+Document 216 | data/bbcsport/cricket/116.txt | total=153 | unique=107
+Document 217 | data/bbcsport/cricket/117.txt | total=480 | unique=239
+Document 218 | data/bbcsport/cricket/118.txt | total=178 | unique=117
+Document 219 | data/bbcsport/cricket/119.txt | total=413 | unique=228
+Document 220 | data/bbcsport/cricket/120.txt | total=312 | unique=196
+Document 221 | data/bbcsport/cricket/121.txt | total=298 | unique=169
+Document 222 | data/bbcsport/cricket/122.txt | total=307 | unique=171
+Document 223 | data/bbcsport/cricket/123.txt | total=240 | unique=134
+Document 224 | data/bbcsport/cricket/124.txt | total=261 | unique=164
+Document 225 | data/bbcsport/football/001.txt | total=550 | unique=290
+Document 226 | data/bbcsport/football/002.txt | total=271 | unique=158
+Document 227 | data/bbcsport/football/003.txt | total=440 | unique=212
+Document 228 | data/bbcsport/football/004.txt | total=150 | unique=100
+Document 229 | data/bbcsport/football/005.txt | total=245 | unique=144
+Document 230 | data/bbcsport/football/006.txt | total=385 | unique=214
+Document 231 | data/bbcsport/football/007.txt | total=639 | unique=332
+Document 232 | data/bbcsport/football/008.txt | total=359 | unique=191
+Document 233 | data/bbcsport/football/009.txt | total=171 | unique=107
+Document 234 | data/bbcsport/football/010.txt | total=619 | unique=315
+Document 235 | data/bbcsport/football/011.txt | total=652 | unique=329
+Document 236 | data/bbcsport/football/012.txt | total=582 | unique=303
+Document 237 | data/bbcsport/football/013.txt | total=465 | unique=229
+Document 238 | data/bbcsport/football/014.txt | total=515 | unique=251
+Document 239 | data/bbcsport/football/015.txt | total=444 | unique=232
+Document 240 | data/bbcsport/football/016.txt | total=230 | unique=142
+Document 241 | data/bbcsport/football/017.txt | total=458 | unique=237
+Document 242 | data/bbcsport/football/018.txt | total=1383 | unique=486
+Document 243 | data/bbcsport/football/019.txt | total=253 | unique=134
+Document 244 | data/bbcsport/football/020.txt | total=315 | unique=175
+Document 245 | data/bbcsport/football/021.txt | total=668 | unique=287
+Document 246 | data/bbcsport/football/022.txt | total=160 | unique=105
+Document 247 | data/bbcsport/football/023.txt | total=207 | unique=135
+Document 248 | data/bbcsport/football/024.txt | total=1065 | unique=489
+Document 249 | data/bbcsport/football/025.txt | total=510 | unique=248
+Document 250 | data/bbcsport/football/026.txt | total=197 | unique=135
+Document 251 | data/bbcsport/football/027.txt | total=1384 | unique=486
+Document 252 | data/bbcsport/football/028.txt | total=328 | unique=168
+Document 253 | data/bbcsport/football/029.txt | total=232 | unique=138
+Document 254 | data/bbcsport/football/030.txt | total=308 | unique=177
+Document 255 | data/bbcsport/football/031.txt | total=302 | unique=174
+Document 256 | data/bbcsport/football/032.txt | total=426 | unique=219
+Document 257 | data/bbcsport/football/033.txt | total=160 | unique=111
+Document 258 | data/bbcsport/football/034.txt | total=253 | unique=143
+Document 259 | data/bbcsport/football/035.txt | total=214 | unique=147
+Document 260 | data/bbcsport/football/036.txt | total=144 | unique=97
+Document 261 | data/bbcsport/football/037.txt | total=252 | unique=148
+Document 262 | data/bbcsport/football/038.txt | total=248 | unique=135
+Document 263 | data/bbcsport/football/039.txt | total=357 | unique=183
+Document 264 | data/bbcsport/football/040.txt | total=302 | unique=105
+Document 265 | data/bbcsport/football/041.txt | total=165 | unique=105
+Document 266 | data/bbcsport/football/042.txt | total=152 | unique=101
+Document 267 | data/bbcsport/football/043.txt | total=353 | unique=183
+Document 268 | data/bbcsport/football/044.txt | total=254 | unique=158
+Document 269 | data/bbcsport/football/045.txt | total=528 | unique=283
+Document 270 | data/bbcsport/football/046.txt | total=395 | unique=208
+Document 271 | data/bbcsport/football/047.txt | total=161 | unique=99
+Document 272 | data/bbcsport/football/048.txt | total=433 | unique=202
+Document 273 | data/bbcsport/football/049.txt | total=153 | unique=101
+Document 274 | data/bbcsport/football/050.txt | total=229 | unique=143
+Document 275 | data/bbcsport/football/051.txt | total=303 | unique=173
+Document 276 | data/bbcsport/football/052.txt | total=458 | unique=253
+Document 277 | data/bbcsport/football/053.txt | total=353 | unique=199
+Document 278 | data/bbcsport/football/054.txt | total=165 | unique=104
+Document 279 | data/bbcsport/football/055.txt | total=263 | unique=152
+Document 280 | data/bbcsport/football/056.txt | total=328 | unique=177
+Document 281 | data/bbcsport/football/057.txt | total=238 | unique=158
+Document 282 | data/bbcsport/football/058.txt | total=465 | unique=240
+Document 283 | data/bbcsport/football/059.txt | total=218 | unique=139
+Document 284 | data/bbcsport/football/060.txt | total=310 | unique=167
+Document 285 | data/bbcsport/football/061.txt | total=320 | unique=167
+Document 286 | data/bbcsport/football/062.txt | total=299 | unique=165
+Document 287 | data/bbcsport/football/063.txt | total=316 | unique=175
+Document 288 | data/bbcsport/football/064.txt | total=389 | unique=208
+Document 289 | data/bbcsport/football/065.txt | total=269 | unique=149
+Document 290 | data/bbcsport/football/066.txt | total=524 | unique=249
+Document 291 | data/bbcsport/football/067.txt | total=179 | unique=117
+Document 292 | data/bbcsport/football/068.txt | total=156 | unique=100
+Document 293 | data/bbcsport/football/069.txt | total=533 | unique=275
+Document 294 | data/bbcsport/football/070.txt | total=221 | unique=141
+Document 295 | data/bbcsport/football/071.txt | total=186 | unique=125
+Document 296 | data/bbcsport/football/072.txt | total=339 | unique=199
+Document 297 | data/bbcsport/football/073.txt | total=140 | unique=98
+Document 298 | data/bbcsport/football/074.txt | total=256 | unique=149
+Document 299 | data/bbcsport/football/075.txt | total=258 | unique=163
+Document 300 | data/bbcsport/football/076.txt | total=386 | unique=212
+Document 301 | data/bbcsport/football/077.txt | total=140 | unique=99
+Document 302 | data/bbcsport/football/078.txt | total=347 | unique=166
+Document 303 | data/bbcsport/football/079.txt | total=154 | unique=103
+Document 304 | data/bbcsport/football/080.txt | total=168 | unique=107
+Document 305 | data/bbcsport/football/081.txt | total=136 | unique=98
+Document 306 | data/bbcsport/football/082.txt | total=322 | unique=176
+Document 307 | data/bbcsport/football/083.txt | total=268 | unique=160
+Document 308 | data/bbcsport/football/084.txt | total=252 | unique=155
+Document 309 | data/bbcsport/football/085.txt | total=650 | unique=313
+Document 310 | data/bbcsport/football/086.txt | total=658 | unique=350
+Document 311 | data/bbcsport/football/087.txt | total=524 | unique=266
+Document 312 | data/bbcsport/football/088.txt | total=524 | unique=266
+Document 313 | data/bbcsport/football/089.txt | total=309 | unique=165
+Document 314 | data/bbcsport/football/090.txt | total=217 | unique=122
+Document 315 | data/bbcsport/football/091.txt | total=242 | unique=146
+Document 316 | data/bbcsport/football/092.txt | total=300 | unique=171
+Document 317 | data/bbcsport/football/093.txt | total=202 | unique=131
+Document 318 | data/bbcsport/football/094.txt | total=326 | unique=204
+Document 319 | data/bbcsport/football/095.txt | total=304 | unique=152
+Document 320 | data/bbcsport/football/096.txt | total=273 | unique=135
+Document 321 | data/bbcsport/football/097.txt | total=124 | unique=71
+Document 322 | data/bbcsport/football/098.txt | total=424 | unique=219
+Document 323 | data/bbcsport/football/099.txt | total=243 | unique=145
+Document 324 | data/bbcsport/football/100.txt | total=155 | unique=84
+Document 325 | data/bbcsport/football/101.txt | total=427 | unique=197
+Document 326 | data/bbcsport/football/102.txt | total=299 | unique=169
+Document 327 | data/bbcsport/football/103.txt | total=333 | unique=190
+Document 328 | data/bbcsport/football/104.txt | total=231 | unique=150
+Document 329 | data/bbcsport/football/105.txt | total=459 | unique=233
+Document 330 | data/bbcsport/football/106.txt | total=282 | unique=174
+Document 331 | data/bbcsport/football/107.txt | total=288 | unique=165
+Document 332 | data/bbcsport/football/108.txt | total=199 | unique=133
+Document 333 | data/bbcsport/football/109.txt | total=126 | unique=84
+Document 334 | data/bbcsport/football/110.txt | total=223 | unique=134
+Document 335 | data/bbcsport/football/111.txt | total=349 | unique=188
+Document 336 | data/bbcsport/football/112.txt | total=267 | unique=150
+Document 337 | data/bbcsport/football/113.txt | total=408 | unique=213
+Document 338 | data/bbcsport/football/114.txt | total=434 | unique=209
+Document 339 | data/bbcsport/football/115.txt | total=342 | unique=177
+Document 340 | data/bbcsport/football/116.txt | total=591 | unique=318
+Document 341 | data/bbcsport/football/117.txt | total=356 | unique=185
+Document 342 | data/bbcsport/football/118.txt | total=424 | unique=227
+Document 343 | data/bbcsport/football/119.txt | total=198 | unique=128
+Document 344 | data/bbcsport/football/120.txt | total=132 | unique=99
+Document 345 | data/bbcsport/football/121.txt | total=275 | unique=158
+Document 346 | data/bbcsport/football/122.txt | total=601 | unique=322
+Document 347 | data/bbcsport/football/123.txt | total=347 | unique=198
+Document 348 | data/bbcsport/football/124.txt | total=840 | unique=369
+Document 349 | data/bbcsport/football/125.txt | total=292 | unique=150
+Document 350 | data/bbcsport/football/126.txt | total=142 | unique=94
+Document 351 | data/bbcsport/football/127.txt | total=218 | unique=123
+Document 352 | data/bbcsport/football/128.txt | total=407 | unique=194
+Document 353 | data/bbcsport/football/129.txt | total=415 | unique=198
+Document 354 | data/bbcsport/football/130.txt | total=151 | unique=115
+Document 355 | data/bbcsport/football/131.txt | total=128 | unique=98
+Document 356 | data/bbcsport/football/132.txt | total=246 | unique=137
+Document 357 | data/bbcsport/football/133.txt | total=568 | unique=265
+Document 358 | data/bbcsport/football/134.txt | total=408 | unique=197
+Document 359 | data/bbcsport/football/135.txt | total=153 | unique=111
+Document 360 | data/bbcsport/football/136.txt | total=195 | unique=108
+Document 361 | data/bbcsport/football/137.txt | total=443 | unique=216
+Document 362 | data/bbcsport/football/138.txt | total=457 | unique=227
+Document 363 | data/bbcsport/football/139.txt | total=347 | unique=186
+Document 364 | data/bbcsport/football/140.txt | total=211 | unique=122
+Document 365 | data/bbcsport/football/141.txt | total=799 | unique=345
+Document 366 | data/bbcsport/football/142.txt | total=326 | unique=170
+Document 367 | data/bbcsport/football/143.txt | total=189 | unique=130
+Document 368 | data/bbcsport/football/144.txt | total=228 | unique=142
+Document 369 | data/bbcsport/football/145.txt | total=149 | unique=97
+Document 370 | data/bbcsport/football/146.txt | total=538 | unique=289
+Document 371 | data/bbcsport/football/147.txt | total=200 | unique=127
+Document 372 | data/bbcsport/football/148.txt | total=250 | unique=152
+Document 373 | data/bbcsport/football/149.txt | total=443 | unique=219
+Document 374 | data/bbcsport/football/150.txt | total=257 | unique=147
+Document 375 | data/bbcsport/football/151.txt | total=313 | unique=197
+Document 376 | data/bbcsport/football/152.txt | total=564 | unique=304
+Document 377 | data/bbcsport/football/153.txt | total=312 | unique=166
+Document 378 | data/bbcsport/football/154.txt | total=390 | unique=188
+Document 379 | data/bbcsport/football/155.txt | total=129 | unique=96
+Document 380 | data/bbcsport/football/156.txt | total=342 | unique=202
+Document 381 | data/bbcsport/football/157.txt | total=617 | unique=303
+Document 382 | data/bbcsport/football/158.txt | total=195 | unique=122
+Document 383 | data/bbcsport/football/159.txt | total=336 | unique=186
+Document 384 | data/bbcsport/football/160.txt | total=461 | unique=209
+Document 385 | data/bbcsport/football/161.txt | total=195 | unique=122
+Document 386 | data/bbcsport/football/162.txt | total=137 | unique=104
+Document 387 | data/bbcsport/football/163.txt | total=262 | unique=166
+Document 388 | data/bbcsport/football/164.txt | total=262 | unique=166
+Document 389 | data/bbcsport/football/165.txt | total=196 | unique=122
+Document 390 | data/bbcsport/football/166.txt | total=509 | unique=227
+Document 391 | data/bbcsport/football/167.txt | total=155 | unique=100
+Document 392 | data/bbcsport/football/168.txt | total=137 | unique=105
+Document 393 | data/bbcsport/football/169.txt | total=184 | unique=122
+Document 394 | data/bbcsport/football/170.txt | total=382 | unique=203
+Document 395 | data/bbcsport/football/171.txt | total=228 | unique=151
+Document 396 | data/bbcsport/football/172.txt | total=156 | unique=106
+Document 397 | data/bbcsport/football/173.txt | total=352 | unique=177
+Document 398 | data/bbcsport/football/174.txt | total=610 | unique=305
+Document 399 | data/bbcsport/football/175.txt | total=448 | unique=247
+Document 400 | data/bbcsport/football/176.txt | total=258 | unique=163
+Document 401 | data/bbcsport/football/177.txt | total=168 | unique=104
+Document 402 | data/bbcsport/football/178.txt | total=270 | unique=146
+Document 403 | data/bbcsport/football/179.txt | total=293 | unique=173
+Document 404 | data/bbcsport/football/180.txt | total=399 | unique=193
+Document 405 | data/bbcsport/football/181.txt | total=255 | unique=150
+Document 406 | data/bbcsport/football/182.txt | total=306 | unique=168
+Document 407 | data/bbcsport/football/183.txt | total=212 | unique=138
+Document 408 | data/bbcsport/football/184.txt | total=438 | unique=250
+Document 409 | data/bbcsport/football/185.txt | total=133 | unique=93
+Document 410 | data/bbcsport/football/186.txt | total=197 | unique=121
+Document 411 | data/bbcsport/football/187.txt | total=269 | unique=153
+Document 412 | data/bbcsport/football/188.txt | total=171 | unique=118
+Document 413 | data/bbcsport/football/189.txt | total=517 | unique=228
+Document 414 | data/bbcsport/football/190.txt | total=153 | unique=104
+Document 415 | data/bbcsport/football/191.txt | total=307 | unique=164
+Document 416 | data/bbcsport/football/192.txt | total=354 | unique=188
+Document 417 | data/bbcsport/football/193.txt | total=166 | unique=107
+Document 418 | data/bbcsport/football/194.txt | total=259 | unique=166
+Document 419 | data/bbcsport/football/195.txt | total=138 | unique=98
+Document 420 | data/bbcsport/football/196.txt | total=337 | unique=177
+Document 421 | data/bbcsport/football/197.txt | total=225 | unique=129
+Document 422 | data/bbcsport/football/198.txt | total=908 | unique=364
+Document 423 | data/bbcsport/football/199.txt | total=501 | unique=234
+Document 424 | data/bbcsport/football/200.txt | total=331 | unique=160
+Document 425 | data/bbcsport/football/201.txt | total=536 | unique=287
+Document 426 | data/bbcsport/football/202.txt | total=822 | unique=346
+Document 427 | data/bbcsport/football/203.txt | total=401 | unique=206
+Document 428 | data/bbcsport/football/204.txt | total=243 | unique=146
+Document 429 | data/bbcsport/football/205.txt | total=608 | unique=258
+Document 430 | data/bbcsport/football/206.txt | total=312 | unique=172
+Document 431 | data/bbcsport/football/207.txt | total=888 | unique=424
+Document 432 | data/bbcsport/football/208.txt | total=246 | unique=147
+Document 433 | data/bbcsport/football/209.txt | total=665 | unique=294
+Document 434 | data/bbcsport/football/210.txt | total=440 | unique=212
+Document 435 | data/bbcsport/football/211.txt | total=601 | unique=274
+Document 436 | data/bbcsport/football/212.txt | total=709 | unique=318
+Document 437 | data/bbcsport/football/213.txt | total=669 | unique=294
+Document 438 | data/bbcsport/football/214.txt | total=334 | unique=190
+Document 439 | data/bbcsport/football/215.txt | total=581 | unique=293
+Document 440 | data/bbcsport/football/216.txt | total=555 | unique=261
+Document 441 | data/bbcsport/football/217.txt | total=158 | unique=114
+Document 442 | data/bbcsport/football/218.txt | total=315 | unique=184
+Document 443 | data/bbcsport/football/219.txt | total=442 | unique=247
+Document 444 | data/bbcsport/football/220.txt | total=274 | unique=145
+Document 445 | data/bbcsport/football/221.txt | total=511 | unique=247
+Document 446 | data/bbcsport/football/222.txt | total=572 | unique=290
+Document 447 | data/bbcsport/football/223.txt | total=619 | unique=334
+Document 448 | data/bbcsport/football/224.txt | total=625 | unique=314
+Document 449 | data/bbcsport/football/225.txt | total=224 | unique=146
+Document 450 | data/bbcsport/football/226.txt | total=443 | unique=238
+Document 451 | data/bbcsport/football/227.txt | total=237 | unique=142
+Document 452 | data/bbcsport/football/228.txt | total=566 | unique=246
+Document 453 | data/bbcsport/football/229.txt | total=570 | unique=259
+Document 454 | data/bbcsport/football/230.txt | total=186 | unique=106
+Document 455 | data/bbcsport/football/231.txt | total=393 | unique=226
+Document 456 | data/bbcsport/football/232.txt | total=289 | unique=158
+Document 457 | data/bbcsport/football/233.txt | total=219 | unique=130
+Document 458 | data/bbcsport/football/234.txt | total=174 | unique=113
+Document 459 | data/bbcsport/football/235.txt | total=127 | unique=90
+Document 460 | data/bbcsport/football/236.txt | total=509 | unique=254
+Document 461 | data/bbcsport/football/237.txt | total=332 | unique=186
+Document 462 | data/bbcsport/football/238.txt | total=699 | unique=284
+Document 463 | data/bbcsport/football/239.txt | total=491 | unique=232
+Document 464 | data/bbcsport/football/240.txt | total=441 | unique=220
+Document 465 | data/bbcsport/football/241.txt | total=225 | unique=140
+Document 466 | data/bbcsport/football/242.txt | total=746 | unique=369
+Document 467 | data/bbcsport/football/243.txt | total=239 | unique=135
+Document 468 | data/bbcsport/football/244.txt | total=160 | unique=104
+Document 469 | data/bbcsport/football/245.txt | total=212 | unique=133
+Document 470 | data/bbcsport/football/246.txt | total=587 | unique=311
+Document 471 | data/bbcsport/football/247.txt | total=689 | unique=349
+Document 472 | data/bbcsport/football/248.txt | total=229 | unique=135
+Document 473 | data/bbcsport/football/249.txt | total=509 | unique=288
+Document 474 | data/bbcsport/football/250.txt | total=249 | unique=125
+Document 475 | data/bbcsport/football/251.txt | total=527 | unique=263
+Document 476 | data/bbcsport/football/252.txt | total=282 | unique=159
+Document 477 | data/bbcsport/football/253.txt | total=563 | unique=293
+Document 478 | data/bbcsport/football/254.txt | total=202 | unique=116
+Document 479 | data/bbcsport/football/255.txt | total=271 | unique=182
+Document 480 | data/bbcsport/football/256.txt | total=274 | unique=157
+Document 481 | data/bbcsport/football/257.txt | total=153 | unique=103
+Document 482 | data/bbcsport/football/258.txt | total=359 | unique=179
+Document 483 | data/bbcsport/football/259.txt | total=465 | unique=251
+Document 484 | data/bbcsport/football/260.txt | total=616 | unique=325
+Document 485 | data/bbcsport/football/261.txt | total=217 | unique=127
+Document 486 | data/bbcsport/football/262.txt | total=269 | unique=167
+Document 487 | data/bbcsport/football/263.txt | total=221 | unique=136
+Document 488 | data/bbcsport/football/264.txt | total=189 | unique=120
+Document 489 | data/bbcsport/football/265.txt | total=137 | unique=90
+Document 490 | data/bbcsport/rugby/001.txt | total=413 | unique=197
+Document 491 | data/bbcsport/rugby/002.txt | total=403 | unique=214
+Document 492 | data/bbcsport/rugby/003.txt | total=257 | unique=141
+Document 493 | data/bbcsport/rugby/004.txt | total=329 | unique=195
+Document 494 | data/bbcsport/rugby/005.txt | total=238 | unique=139
+Document 495 | data/bbcsport/rugby/006.txt | total=402 | unique=208
+Document 496 | data/bbcsport/rugby/007.txt | total=465 | unique=221
+Document 497 | data/bbcsport/rugby/008.txt | total=361 | unique=207
+Document 498 | data/bbcsport/rugby/009.txt | total=248 | unique=151
+Document 499 | data/bbcsport/rugby/010.txt | total=326 | unique=197
+Document 500 | data/bbcsport/rugby/011.txt | total=401 | unique=242
+Document 501 | data/bbcsport/rugby/012.txt | total=230 | unique=141
+Document 502 | data/bbcsport/rugby/013.txt | total=170 | unique=107
+Document 503 | data/bbcsport/rugby/014.txt | total=192 | unique=119
+Document 504 | data/bbcsport/rugby/015.txt | total=184 | unique=114
+Document 505 | data/bbcsport/rugby/016.txt | total=438 | unique=250
+Document 506 | data/bbcsport/rugby/017.txt | total=312 | unique=185
+Document 507 | data/bbcsport/rugby/018.txt | total=235 | unique=132
+Document 508 | data/bbcsport/rugby/019.txt | total=498 | unique=266
+Document 509 | data/bbcsport/rugby/020.txt | total=474 | unique=243
+Document 510 | data/bbcsport/rugby/021.txt | total=246 | unique=153
+Document 511 | data/bbcsport/rugby/022.txt | total=162 | unique=101
+Document 512 | data/bbcsport/rugby/023.txt | total=259 | unique=174
+Document 513 | data/bbcsport/rugby/024.txt | total=371 | unique=203
+Document 514 | data/bbcsport/rugby/025.txt | total=645 | unique=316
+Document 515 | data/bbcsport/rugby/026.txt | total=442 | unique=204
+Document 516 | data/bbcsport/rugby/027.txt | total=432 | unique=237
+Document 517 | data/bbcsport/rugby/028.txt | total=640 | unique=311
+Document 518 | data/bbcsport/rugby/029.txt | total=746 | unique=362
+Document 519 | data/bbcsport/rugby/030.txt | total=633 | unique=296
+Document 520 | data/bbcsport/rugby/031.txt | total=499 | unique=266
+Document 521 | data/bbcsport/rugby/032.txt | total=297 | unique=166
+Document 522 | data/bbcsport/rugby/033.txt | total=333 | unique=181
+Document 523 | data/bbcsport/rugby/034.txt | total=162 | unique=104
+Document 524 | data/bbcsport/rugby/035.txt | total=277 | unique=161
+Document 525 | data/bbcsport/rugby/036.txt | total=128 | unique=90
+Document 526 | data/bbcsport/rugby/037.txt | total=406 | unique=249
+Document 527 | data/bbcsport/rugby/038.txt | total=240 | unique=157
+Document 528 | data/bbcsport/rugby/039.txt | total=428 | unique=256
+Document 529 | data/bbcsport/rugby/040.txt | total=538 | unique=304
+Document 530 | data/bbcsport/rugby/041.txt | total=135 | unique=108
+Document 531 | data/bbcsport/rugby/042.txt | total=118 | unique=104
+Document 532 | data/bbcsport/rugby/043.txt | total=301 | unique=171
+Document 533 | data/bbcsport/rugby/044.txt | total=456 | unique=235
+Document 534 | data/bbcsport/rugby/045.txt | total=498 | unique=251
+Document 535 | data/bbcsport/rugby/046.txt | total=499 | unique=251
+Document 536 | data/bbcsport/rugby/047.txt | total=500 | unique=251
+Document 537 | data/bbcsport/rugby/048.txt | total=524 | unique=292
+Document 538 | data/bbcsport/rugby/049.txt | total=356 | unique=206
+Document 539 | data/bbcsport/rugby/050.txt | total=421 | unique=237
+Document 540 | data/bbcsport/rugby/051.txt | total=275 | unique=161
+Document 541 | data/bbcsport/rugby/052.txt | total=223 | unique=136
+Document 542 | data/bbcsport/rugby/053.txt | total=405 | unique=202
+Document 543 | data/bbcsport/rugby/054.txt | total=358 | unique=192
+Document 544 | data/bbcsport/rugby/055.txt | total=484 | unique=239
+Document 545 | data/bbcsport/rugby/056.txt | total=308 | unique=177
+Document 546 | data/bbcsport/rugby/057.txt | total=460 | unique=245
+Document 547 | data/bbcsport/rugby/058.txt | total=226 | unique=153
+Document 548 | data/bbcsport/rugby/059.txt | total=342 | unique=188
+Document 549 | data/bbcsport/rugby/060.txt | total=258 | unique=154
+Document 550 | data/bbcsport/rugby/061.txt | total=356 | unique=206
+Document 551 | data/bbcsport/rugby/062.txt | total=311 | unique=161
+Document 552 | data/bbcsport/rugby/063.txt | total=217 | unique=124
+Document 553 | data/bbcsport/rugby/064.txt | total=309 | unique=181
+Document 554 | data/bbcsport/rugby/065.txt | total=309 | unique=177
+Document 555 | data/bbcsport/rugby/066.txt | total=395 | unique=223
+Document 556 | data/bbcsport/rugby/067.txt | total=194 | unique=129
+Document 557 | data/bbcsport/rugby/068.txt | total=220 | unique=135
+Document 558 | data/bbcsport/rugby/069.txt | total=319 | unique=165
+Document 559 | data/bbcsport/rugby/070.txt | total=261 | unique=175
+Document 560 | data/bbcsport/rugby/071.txt | total=527 | unique=276
+Document 561 | data/bbcsport/rugby/072.txt | total=298 | unique=180
+Document 562 | data/bbcsport/rugby/073.txt | total=163 | unique=109
+Document 563 | data/bbcsport/rugby/074.txt | total=252 | unique=152
+Document 564 | data/bbcsport/rugby/075.txt | total=484 | unique=243
+Document 565 | data/bbcsport/rugby/076.txt | total=389 | unique=210
+Document 566 | data/bbcsport/rugby/077.txt | total=242 | unique=130
+Document 567 | data/bbcsport/rugby/078.txt | total=311 | unique=168
+Document 568 | data/bbcsport/rugby/079.txt | total=207 | unique=131
+Document 569 | data/bbcsport/rugby/080.txt | total=300 | unique=185
+Document 570 | data/bbcsport/rugby/081.txt | total=809 | unique=387
+Document 571 | data/bbcsport/rugby/082.txt | total=365 | unique=196
+Document 572 | data/bbcsport/rugby/083.txt | total=385 | unique=209
+Document 573 | data/bbcsport/rugby/084.txt | total=421 | unique=200
+Document 574 | data/bbcsport/rugby/085.txt | total=741 | unique=371
+Document 575 | data/bbcsport/rugby/086.txt | total=225 | unique=142
+Document 576 | data/bbcsport/rugby/087.txt | total=329 | unique=174
+Document 577 | data/bbcsport/rugby/088.txt | total=1730 | unique=645
+Document 578 | data/bbcsport/rugby/089.txt | total=244 | unique=157
+Document 579 | data/bbcsport/rugby/090.txt | total=446 | unique=235
+Document 580 | data/bbcsport/rugby/091.txt | total=270 | unique=142
+Document 581 | data/bbcsport/rugby/092.txt | total=764 | unique=377
+Document 582 | data/bbcsport/rugby/093.txt | total=393 | unique=253
+Document 583 | data/bbcsport/rugby/094.txt | total=682 | unique=307
+Document 584 | data/bbcsport/rugby/095.txt | total=368 | unique=243
+Document 585 | data/bbcsport/rugby/096.txt | total=400 | unique=204
+Document 586 | data/bbcsport/rugby/097.txt | total=419 | unique=216
+Document 587 | data/bbcsport/rugby/098.txt | total=245 | unique=154
+Document 588 | data/bbcsport/rugby/099.txt | total=443 | unique=257
+Document 589 | data/bbcsport/rugby/100.txt | total=548 | unique=289
+Document 590 | data/bbcsport/rugby/101.txt | total=410 | unique=245
+Document 591 | data/bbcsport/rugby/102.txt | total=516 | unique=256
+Document 592 | data/bbcsport/rugby/103.txt | total=299 | unique=160
+Document 593 | data/bbcsport/rugby/104.txt | total=516 | unique=255
+Document 594 | data/bbcsport/rugby/105.txt | total=165 | unique=112
+Document 595 | data/bbcsport/rugby/106.txt | total=226 | unique=146
+Document 596 | data/bbcsport/rugby/107.txt | total=185 | unique=117
+Document 597 | data/bbcsport/rugby/108.txt | total=561 | unique=271
+Document 598 | data/bbcsport/rugby/109.txt | total=216 | unique=121
+Document 599 | data/bbcsport/rugby/110.txt | total=443 | unique=238
+Document 600 | data/bbcsport/rugby/111.txt | total=346 | unique=196
+Document 601 | data/bbcsport/rugby/112.txt | total=406 | unique=214
+Document 602 | data/bbcsport/rugby/113.txt | total=408 | unique=214
+Document 603 | data/bbcsport/rugby/114.txt | total=289 | unique=170
+Document 604 | data/bbcsport/rugby/115.txt | total=170 | unique=112
+Document 605 | data/bbcsport/rugby/116.txt | total=345 | unique=198
+Document 606 | data/bbcsport/rugby/117.txt | total=260 | unique=143
+Document 607 | data/bbcsport/rugby/118.txt | total=262 | unique=154
+Document 608 | data/bbcsport/rugby/119.txt | total=196 | unique=137
+Document 609 | data/bbcsport/rugby/120.txt | total=192 | unique=111
+Document 610 | data/bbcsport/rugby/121.txt | total=196 | unique=131
+Document 611 | data/bbcsport/rugby/122.txt | total=677 | unique=345
+Document 612 | data/bbcsport/rugby/123.txt | total=370 | unique=204
+Document 613 | data/bbcsport/rugby/124.txt | total=457 | unique=208
+Document 614 | data/bbcsport/rugby/125.txt | total=248 | unique=147
+Document 615 | data/bbcsport/rugby/126.txt | total=332 | unique=174
+Document 616 | data/bbcsport/rugby/127.txt | total=314 | unique=177
+Document 617 | data/bbcsport/rugby/128.txt | total=647 | unique=358
+Document 618 | data/bbcsport/rugby/129.txt | total=246 | unique=145
+Document 619 | data/bbcsport/rugby/130.txt | total=609 | unique=315
+Document 620 | data/bbcsport/rugby/131.txt | total=657 | unique=344
+Document 621 | data/bbcsport/rugby/132.txt | total=771 | unique=379
+Document 622 | data/bbcsport/rugby/133.txt | total=402 | unique=207
+Document 623 | data/bbcsport/rugby/134.txt | total=482 | unique=272
+Document 624 | data/bbcsport/rugby/135.txt | total=223 | unique=136
+Document 625 | data/bbcsport/rugby/136.txt | total=392 | unique=224
+Document 626 | data/bbcsport/rugby/137.txt | total=324 | unique=188
+Document 627 | data/bbcsport/rugby/138.txt | total=264 | unique=139
+Document 628 | data/bbcsport/rugby/139.txt | total=321 | unique=198
+Document 629 | data/bbcsport/rugby/140.txt | total=588 | unique=291
+Document 630 | data/bbcsport/rugby/141.txt | total=696 | unique=332
+Document 631 | data/bbcsport/rugby/142.txt | total=425 | unique=230
+Document 632 | data/bbcsport/rugby/143.txt | total=746 | unique=363
+Document 633 | data/bbcsport/rugby/144.txt | total=235 | unique=149
+Document 634 | data/bbcsport/rugby/145.txt | total=192 | unique=128
+Document 635 | data/bbcsport/rugby/146.txt | total=236 | unique=144
+Document 636 | data/bbcsport/rugby/147.txt | total=321 | unique=187
+Document 637 | data/bbcsport/tennis/001.txt | total=351 | unique=183
+Document 638 | data/bbcsport/tennis/002.txt | total=167 | unique=115
+Document 639 | data/bbcsport/tennis/003.txt | total=446 | unique=215
+Document 640 | data/bbcsport/tennis/004.txt | total=280 | unique=160
+Document 641 | data/bbcsport/tennis/005.txt | total=357 | unique=194
+Document 642 | data/bbcsport/tennis/006.txt | total=338 | unique=202
+Document 643 | data/bbcsport/tennis/007.txt | total=225 | unique=138
+Document 644 | data/bbcsport/tennis/008.txt | total=203 | unique=132
+Document 645 | data/bbcsport/tennis/009.txt | total=229 | unique=117
+Document 646 | data/bbcsport/tennis/010.txt | total=287 | unique=180
+Document 647 | data/bbcsport/tennis/011.txt | total=285 | unique=168
+Document 648 | data/bbcsport/tennis/012.txt | total=257 | unique=148
+Document 649 | data/bbcsport/tennis/013.txt | total=358 | unique=193
+Document 650 | data/bbcsport/tennis/014.txt | total=198 | unique=128
+Document 651 | data/bbcsport/tennis/015.txt | total=310 | unique=187
+Document 652 | data/bbcsport/tennis/016.txt | total=287 | unique=180
+Document 653 | data/bbcsport/tennis/017.txt | total=271 | unique=154
+Document 654 | data/bbcsport/tennis/018.txt | total=257 | unique=148
+Document 655 | data/bbcsport/tennis/019.txt | total=250 | unique=158
+Document 656 | data/bbcsport/tennis/020.txt | total=183 | unique=120
+Document 657 | data/bbcsport/tennis/021.txt | total=167 | unique=104
+Document 658 | data/bbcsport/tennis/022.txt | total=170 | unique=118
+Document 659 | data/bbcsport/tennis/023.txt | total=156 | unique=103
+Document 660 | data/bbcsport/tennis/024.txt | total=162 | unique=100
+Document 661 | data/bbcsport/tennis/025.txt | total=305 | unique=161
+Document 662 | data/bbcsport/tennis/026.txt | total=526 | unique=270
+Document 663 | data/bbcsport/tennis/027.txt | total=324 | unique=173
+Document 664 | data/bbcsport/tennis/028.txt | total=421 | unique=210
+Document 665 | data/bbcsport/tennis/029.txt | total=505 | unique=269
+Document 666 | data/bbcsport/tennis/030.txt | total=319 | unique=171
+Document 667 | data/bbcsport/tennis/031.txt | total=215 | unique=140
+Document 668 | data/bbcsport/tennis/032.txt | total=172 | unique=119
+Document 669 | data/bbcsport/tennis/033.txt | total=170 | unique=112
+Document 670 | data/bbcsport/tennis/034.txt | total=150 | unique=110
+Document 671 | data/bbcsport/tennis/035.txt | total=287 | unique=162
+Document 672 | data/bbcsport/tennis/036.txt | total=161 | unique=110
+Document 673 | data/bbcsport/tennis/037.txt | total=134 | unique=92
+Document 674 | data/bbcsport/tennis/038.txt | total=247 | unique=142
+Document 675 | data/bbcsport/tennis/039.txt | total=195 | unique=125
+Document 676 | data/bbcsport/tennis/040.txt | total=188 | unique=120
+Document 677 | data/bbcsport/tennis/041.txt | total=314 | unique=182
+Document 678 | data/bbcsport/tennis/042.txt | total=208 | unique=127
+Document 679 | data/bbcsport/tennis/043.txt | total=173 | unique=113
+Document 680 | data/bbcsport/tennis/044.txt | total=443 | unique=215
+Document 681 | data/bbcsport/tennis/045.txt | total=339 | unique=185
+Document 682 | data/bbcsport/tennis/046.txt | total=449 | unique=240
+Document 683 | data/bbcsport/tennis/047.txt | total=135 | unique=91
+Document 684 | data/bbcsport/tennis/048.txt | total=421 | unique=217
+Document 685 | data/bbcsport/tennis/049.txt | total=466 | unique=238
+Document 686 | data/bbcsport/tennis/050.txt | total=466 | unique=238
+Document 687 | data/bbcsport/tennis/051.txt | total=136 | unique=90
+Document 688 | data/bbcsport/tennis/052.txt | total=368 | unique=200
+Document 689 | data/bbcsport/tennis/053.txt | total=423 | unique=247
+Document 690 | data/bbcsport/tennis/054.txt | total=410 | unique=231
+Document 691 | data/bbcsport/tennis/055.txt | total=245 | unique=140
+Document 692 | data/bbcsport/tennis/056.txt | total=873 | unique=419
+Document 693 | data/bbcsport/tennis/057.txt | total=386 | unique=215
+Document 694 | data/bbcsport/tennis/058.txt | total=236 | unique=135
+Document 695 | data/bbcsport/tennis/059.txt | total=236 | unique=134
+Document 696 | data/bbcsport/tennis/060.txt | total=527 | unique=264
+Document 697 | data/bbcsport/tennis/061.txt | total=300 | unique=161
+Document 698 | data/bbcsport/tennis/062.txt | total=181 | unique=109
+Document 699 | data/bbcsport/tennis/063.txt | total=371 | unique=204
+Document 700 | data/bbcsport/tennis/064.txt | total=180 | unique=117
+Document 701 | data/bbcsport/tennis/065.txt | total=142 | unique=92
+Document 702 | data/bbcsport/tennis/066.txt | total=439 | unique=231
+Document 703 | data/bbcsport/tennis/067.txt | total=218 | unique=117
+Document 704 | data/bbcsport/tennis/068.txt | total=393 | unique=195
+Document 705 | data/bbcsport/tennis/069.txt | total=442 | unique=186
+Document 706 | data/bbcsport/tennis/070.txt | total=443 | unique=188
+Document 707 | data/bbcsport/tennis/071.txt | total=1432 | unique=436
+Document 708 | data/bbcsport/tennis/072.txt | total=256 | unique=140
+Document 709 | data/bbcsport/tennis/073.txt | total=636 | unique=287
+Document 710 | data/bbcsport/tennis/074.txt | total=192 | unique=127
+Document 711 | data/bbcsport/tennis/075.txt | total=703 | unique=340
+Document 712 | data/bbcsport/tennis/076.txt | total=280 | unique=168
+Document 713 | data/bbcsport/tennis/077.txt | total=261 | unique=154
+Document 714 | data/bbcsport/tennis/078.txt | total=135 | unique=93
+Document 715 | data/bbcsport/tennis/079.txt | total=205 | unique=119
+Document 716 | data/bbcsport/tennis/080.txt | total=429 | unique=220
+Document 717 | data/bbcsport/tennis/081.txt | total=139 | unique=95
+Document 718 | data/bbcsport/tennis/082.txt | total=339 | unique=181
+Document 719 | data/bbcsport/tennis/083.txt | total=310 | unique=146
+Document 720 | data/bbcsport/tennis/084.txt | total=144 | unique=91
+Document 721 | data/bbcsport/tennis/085.txt | total=150 | unique=97
+Document 722 | data/bbcsport/tennis/086.txt | total=139 | unique=104
+Document 723 | data/bbcsport/tennis/087.txt | total=259 | unique=170
+Document 724 | data/bbcsport/tennis/088.txt | total=143 | unique=100
+Document 725 | data/bbcsport/tennis/089.txt | total=228 | unique=138
+Document 726 | data/bbcsport/tennis/090.txt | total=331 | unique=180
+Document 727 | data/bbcsport/tennis/091.txt | total=236 | unique=138
+Document 728 | data/bbcsport/tennis/092.txt | total=181 | unique=120
+Document 729 | data/bbcsport/tennis/093.txt | total=259 | unique=158
+Document 730 | data/bbcsport/tennis/094.txt | total=195 | unique=128
+Document 731 | data/bbcsport/tennis/095.txt | total=246 | unique=148
+Document 732 | data/bbcsport/tennis/096.txt | total=240 | unique=144
+Document 733 | data/bbcsport/tennis/097.txt | total=178 | unique=109
+Document 734 | data/bbcsport/tennis/098.txt | total=194 | unique=118
+Document 735 | data/bbcsport/tennis/099.txt | total=272 | unique=156
+Document 736 | data/bbcsport/tennis/100.txt | total=261 | unique=135
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Saved summary.csv and documents.csv.
+
+1 Load collection + build index
+2 Search
+3 Statistics
+4 Export statistics CSV
+5 Save index
+6 Load saved index
+0 Exit
+Choice: Goodbye.

@@ -1,0 +1,33 @@
+corpus,query_category,query,method,top_k,matching_documents,mean_wall_us,max_single_wall_us,median_round_mean_us,equivalence
+Twenty Newsgroups,single,computer,indexed,5,26,17.159999814,41.000079,16.94000093,PASS
+Twenty Newsgroups,common,the,indexed,5,134,31.869999598000003,67.000045,33.12000073,PASS
+Twenty Newsgroups,selective,solar,indexed,5,6,16.947999596000002,25.999965,15.399998519999999,PASS
+Twenty Newsgroups,multiple,solar energy,indexed,5,8,29.015999752,44.999877,27.49999985,PASS
+Twenty Newsgroups,no_match,nonexistentzzcomp1028,indexed,5,0,22.110000252000003,39.999839,23.55000004,PASS
+Twenty Newsgroups,punctuation,solar-energy,indexed,5,8,27.408000079999997,46.999892,27.28999825,PASS
+Twenty Newsgroups,repetition,energy energy,indexed,5,4,12.343999932000001,35.000034,12.21999992,PASS
+Twenty Newsgroups,mixed_absent,nonexistentzzcomp1028 energy,indexed,5,4,31.277999748000003,53.999946,31.199997760000002,PASS
+Twenty Newsgroups,single,computer,linear,5,26,1915.7333299999998,1981.999958,1964.9999836666666,PASS
+Twenty Newsgroups,common,the,linear,5,134,2013.4000107333334,2092.999872,2008.6666723333335,PASS
+Twenty Newsgroups,selective,solar,linear,5,6,1962.0000074000002,2001.999877,1963.000046,PASS
+Twenty Newsgroups,multiple,solar energy,linear,5,8,1949.7333404666667,2028.000075,1945.6666583333333,PASS
+Twenty Newsgroups,no_match,nonexistentzzcomp1028,linear,5,0,1948.8666516666667,1989.000011,1945.6666583333333,PASS
+Twenty Newsgroups,punctuation,solar-energy,linear,5,8,1930.6000011333333,2007.999923,1930.3333636666666,PASS
+Twenty Newsgroups,repetition,energy energy,linear,5,4,1931.6666604666666,1969.000092,1930.333286,PASS
+Twenty Newsgroups,mixed_absent,nonexistentzzcomp1028 energy,linear,5,4,1955.466671,2003.000118,1960.9999533333332,PASS
+BBCSport,single,tennis,indexed,5,45,17.595999412,113.999937,17.46000024,PASS
+BBCSport,common,the,indexed,5,737,419.90999924000005,695.999945,414.73999852000003,PASS
+BBCSport,selective,wimbledon,indexed,5,29,9.400000330000001,29.999996,9.18000005,PASS
+BBCSport,multiple,tennis wimbledon,indexed,5,62,25.766000152,58.999984,25.950002020000003,PASS
+BBCSport,no_match,nonexistentzzcomp1028,indexed,5,0,25.082000530000002,51.99993,26.599999979999996,PASS
+BBCSport,punctuation,tennis-wimbledon,indexed,5,62,26.674000080000003,59.999991,26.579999830000002,PASS
+BBCSport,repetition,tennis tennis,indexed,5,45,17.634000162,27.99998,17.54000084,PASS
+BBCSport,mixed_absent,nonexistentzzcomp1028 tennis,indexed,5,45,40.806000122,68.000052,40.67000002,PASS
+BBCSport,single,tennis,linear,5,45,4193.533351666667,4482.000135,4154.000043333333,PASS
+BBCSport,common,the,linear,5,737,4777.200007866666,4946.99995,4761.000008666667,PASS
+BBCSport,selective,wimbledon,linear,5,29,4164.399998266666,4498.999799,4149.3333410000005,PASS
+BBCSport,multiple,tennis wimbledon,linear,5,62,4220.4666572,4408.000037,4249.333326333333,PASS
+BBCSport,no_match,nonexistentzzcomp1028,linear,5,0,4025.7333157333333,4278.999986,4010.3332916666664,PASS
+BBCSport,punctuation,tennis-wimbledon,linear,5,62,4151.3333252,4362.999927,4142.333287666666,PASS
+BBCSport,repetition,tennis tennis,linear,5,45,4116.6000068,4348.000046,4094.000052,PASS
+BBCSport,mixed_absent,nonexistentzzcomp1028 tennis,linear,5,45,4146.799988466667,4579.99995,4159.333339666667,PASS
